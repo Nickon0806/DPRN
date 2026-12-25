@@ -21,3 +21,7 @@ The workflow in `.github/workflows/deploy.yml` publishes the repository root to 
 For the first deployment, enable GitHub Pages in the repository settings and set **Build and deployment** → **Source** to **GitHub Actions**. The workflow publishes the site at the Pages URL shown in the deployment environment.
 
 The HTML currently includes `noindex, nofollow`, so search engines are asked not to index the site. GitHub Pages sites are public; this directive does not restrict access.
+
+## Public source availability
+
+ChatGPT Space and Library links require access to their original account and are not public source copies. The supplied materials are available under `sources/` and linked from the **Źródła i statusy** dialog. The Lore Canon file is an editorial digest, not a verbatim complete copy; the Master Canon is reformatted. The original `nickonian.md` and Workshop materials were not supplied; Nickonian 0.3.0 is explicitly a reconstruction, not the recovered original.

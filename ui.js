@@ -27,7 +27,10 @@ export function badge(status,partial=false){
 }
 export function srcLink(key,section='') {
   const [name,url,description]=sources[key];
-  return '<a href="'+escape(url)+'" title="'+escape(description)+'" '+(url[0]==='#'?'data-route':'target="_blank" rel="noopener noreferrer"')+'>'+name+'</a>'+(section?' <span>'+escape(section)+'</span>':'');
+  const label=url
+    ? '<a href="'+escape(url)+'" title="'+escape(description)+'" '+(url[0]==='#'?'data-route':'target="_blank" rel="noopener noreferrer"')+'>'+escape(name)+'</a>'
+    : '<span class="source-unavailable" title="'+escape(description)+'">'+escape(name)+' <small>· niedostępne publicznie</small></span>';
+  return label+(section?' <span>'+escape(section)+'</span>':'');
 }
 export function initUI(){
   document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
