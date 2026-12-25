@@ -21,3 +21,7 @@ The workflow in `.github/workflows/deploy.yml` publishes the repository root to 
 For the first deployment, enable GitHub Pages in the repository settings and set **Build and deployment** → **Source** to **GitHub Actions**. The workflow publishes the site at the Pages URL shown in the deployment environment.
 
 The HTML currently includes `noindex, nofollow`, so search engines are asked not to index the site. GitHub Pages sites are public; this directive does not restrict access.
+
+## Public source availability
+
+ChatGPT Space and Library links require access to their original account and are not public source copies. The explorer links to the matching content already exported into this repository. Sources without a local copy are identified as unavailable in the **Źródła i statusy** dialog; making those documents public requires exporting or publishing them separately.
