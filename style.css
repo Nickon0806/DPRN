@@ -44,7 +44,7 @@ input::placeholder{color:#aab4c3;opacity:1}
 .search input:not(:placeholder-shown)+kbd{display:none}
 .masthead{position:relative;isolation:isolate;border-bottom:1px solid #8a694d;background:#161923;overflow:hidden}
 .masthead::before,.masthead::after{content:"";position:absolute;inset:0;z-index:-1}
-.masthead::before{background:url("./nickonpol.webp") right top / min(78%,92rem) auto no-repeat;filter:brightness(1.17)}
+.masthead::before{background:url("./media/nickonpol.webp") right top / min(78%,92rem) auto no-repeat;filter:brightness(1.17)}
 .masthead::after{background:linear-gradient(90deg,#181820 0%,#1d1921 22%,#201a22ed 35%,#21192180 55%,#16131c04 74%),linear-gradient(0deg,#10141b99,transparent 58%)}
 .masthead-inner{min-height:clamp(12.5rem,16.9vw,16.3rem);display:flex;align-items:center;position:relative;padding-block:2rem}
 .world-name{color:var(--light);font:620 .86rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;margin-bottom:.75rem}

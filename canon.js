@@ -9,7 +9,7 @@ export const sources = {
   lore: ['Lore Canon I–IX', library('libfile_7fda5dcdd0c08191a60ddc232c7c6edb'), 'Tło wydarzeń, relacje postaci i społeczeństwo. W razie rozbieżności obowiązują korekty RC1.'],
   verdict: ['Sentence_DPRN.pdf', './media/Sentence_DPRN.pdf', 'Oryginał wyroku z 25 lipca 2041 r. Zachowano pisownię, godło, pieczęć i podpisy.'],
   flag: ['Flaga DPRN', './media/flaga.png', 'Grafika z geometrycznym godłem i pięcioramienną gwiazdą.'],
-  city: ['Panorama Nickonpolu', './nickonpol.webp', 'Oficjalny widok stolicy DPRN nocą. W centrum widać ν Tower, a po lewej Nickonpol Congress Hall.'],
+  city: ['Panorama Nickonpolu', './media/nickonpol.webp', 'Oficjalny widok stolicy DPRN nocą. W centrum widać ν Tower, a po lewej Nickonpol Congress Hall.'],
   atlas: ['Projekt 47 dystryktów', pages.atlas, 'Roboczy podział na koniec 2040 r. Granice wymagają zatwierdzenia.'],
   map: ['Mapa dystryktów', './media/dystrykty.png', 'Arkusz z powiększeniem Europy i wykazem ośrodków.'],
   nick: ['Nickonian 0.3.0', library('libfile_01fd34bb594081918f24b759eaa9b4cd'), 'Zatwierdzone znaczenia, reguły i formy poświadczone w tekstach.'],
