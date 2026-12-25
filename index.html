@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Prywatny eksplorer uniwersum DPRN. Oś czasu 2020–2110, Rada K5, miejsca, technologie, dystrykty i słownik nickoński.">
+  <title>DPRN Canon Explorer</title>
+  <link rel="icon" href="./media/flaga.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Przejdź do wpisów</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#timeline" data-view="timeline" aria-label="Archiwum DPRN, strona główna">
+        <img src="./media/flaga.png" width="48" height="27" alt="">
+        <span>DPRN <span class="brand-light">Universe</span></span>
+      </a>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="query" type="search" placeholder="Szukaj hasła" autocomplete="off" aria-label="Szukaj w całym archiwum" maxlength="160" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <button id="sources" class="plain" aria-haspopup="dialog"><span data-icon="sources"></span><span>Źródła</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="masthead" aria-labelledby="title">
+      <div class="shell masthead-inner">
+        <div>
+          <p class="world-name">Demokratyczna Ludowa Republika Nickonii</p>
+          <h1 id="title">DPRN Canon Explorer</h1>
+          <p class="motto" lang="art">Unificcacion sei destina</p>
+        </div>
+        <a class="art-caption" href="#places/nickonpol" data-open="nickonpol"><span data-icon="places"></span>Nickonpol <span>· oficjalna panorama</span></a>
+      </div>
+    </section>
+    <section class="shell archive" id="workspace" aria-label="Eksplorer kanonu" tabindex="-1">
+      <nav class="views" id="views" aria-label="Działy"></nav>
+      <div class="workspace">
+        <section class="browse" aria-labelledby="view-title">
+          <div class="view-header">
+            <div class="headings">
+              <h2 id="view-title">Oś czasu</h2>
+              <span id="view-caption">2020–2110</span>
+            </div>
+            <button type="button" class="button" id="toggle" aria-expanded="false" aria-controls="filters"><span data-icon="filter"></span><span id="filter-label">Filtry</span></button>
+          </div>
+          <div class="filter-panel">
+            <div id="quick" class="quick"></div>
+            <div id="filters" class="filters" hidden></div>
+          </div>
+          <div id="result-info" class="result-info">
+            <span id="record-count" role="status" aria-live="polite"></span>
+            <button id="reset" type="button" class="reset" hidden>Wyczyść filtry</button>
+          </div>
+          <ol id="records" class="records"></ol>
+          <div id="empty" class="empty" hidden><h3>Brak wyników</h3><p id="empty-text"></p><button class="button" id="reset-empty">Wyczyść filtry</button></div>
+          <button type="button" class="button" hidden id="more">Pokaż więcej</button>
+        </section>
+        <aside id="panel" aria-label="Szczegóły wpisu">
+          <article id="detail" class="detail"></article>
+        </aside>
+      </div>
+      <footer class="archive-footer">
+        <span>DPRN Universe <i>·</i> Master Canon 2.0 RC1 <i>·</i> 23.12.2026</span>
+        <div><a href="#archive" data-view="archive">Archiwum 1.0</a><button type="button" class="plain" id="guide">Źródła i statusy</button></div>
+      </footer>
+    </section>
+  </main>
+  <dialog id="reader" aria-label="Szczegóły wpisu">
+    <div class="dialog-header"><button type="button" class="plain" id="return"><span data-icon="list"></span>Wróć do listy</button><button type="button" data-close aria-label="Zamknij wpis"><span data-icon="close"></span></button></div>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="sources-title">
+    <div class="dialog-header"><h2 id="sources-title">Źródła i statusy</h2><button type="button" data-close aria-label="Zamknij źródła"><span data-icon="close"></span></button></div>
+    <div class="dialog-scroll">
+      <p class="muted stamp">Master Canon 2.0 RC1 · 23 grudnia 2026</p>
+      <p>W pierwszej kolejności obowiązują decyzje autora i zatwierdzone materiały w zakresie, który dokumentują. Master Canon 2.0 rozstrzyga rozbieżności ze starszymi tomami.</p>
+      <div class="actions"><a href="#archive" data-view="archive" class="button">Archiwum 1.0</a><a href="#all?status=OPEN" class="button" data-route>Luki w kanonie</a><a href="#all?status=revision" class="button" data-route>Korekty źródeł</a></div>
+      <dl id="status-guide"></dl>
+      <h3>Dokumenty projektu</h3>
+      <ul id="source-guide"></ul>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-header"><h2 id="viewer-title"></h2>
+      <div class="controls">
+        <button id="smaller" type="button" aria-label="Pomniejsz"><span data-icon="minus"></span></button>
+        <button id="fit" type="button">Dopasuj</button>
+        <button id="bigger" type="button" aria-label="Powiększ"><span data-icon="plus"></span></button>
+        <button data-close type="button" aria-label="Zamknij podgląd"><span data-icon="close"></span></button>
+      </div>
+    </div>
+    <div id="zoom-port" tabindex="0"><div id="sheet"></div></div>
+    <div class="viewer-foot"><span id="viewer-note"></span><a id="media-link" target="_blank" rel="noopener">Otwórz oryginał</a></div>
+  </dialog>
+  <div id="message" role="status" class="toast" hidden></div>
+  <noscript>Włącz JavaScript, aby przeglądać wpisy i powiązania.</noscript>
+</body>
+</html>
