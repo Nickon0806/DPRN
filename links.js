@@ -1,8 +1,8 @@
 export const pages = {
-  universe: '#timeline',
+  universe: './sources/DPRN_Master_Canon_2.0.md',
   corpus: '#language',
-  phonetics: '#language',
-  grammar: '#state/nickonian',
+  phonetics: './sources/Nickonian_0.3.0.md',
+  grammar: './sources/Nickonian_0.3.0.md',
   lexicon: '#language',
   encyclopedia: '#all',
   atlas: '#districts'

@@ -3,22 +3,22 @@ import { atlas, regions } from './atlas.js';
 import { words, examples } from './lexicon.js';
 
 export const sources = {
-  master: ['Master Canon 2.0 RC1', '#all', 'Publiczny widok wpisów wyeksportowanych do eksplorera; nie pełny dokument źródłowy.'],
+  master: ['Master Canon 2.0 RC1', './sources/DPRN_Master_Canon_2.0.md', 'Lokalna kopia kompendium referencyjnego RC1.'],
   encyclopedia: ['Encyklopedia kanonu DPRN', pages.encyclopedia, 'Indeks wydarzeń, osób, miejsc i systemów w DPRN Universe.'],
-  lore: ['Lore Canon I–IX', '#all', 'Część informacji z lore została wyeksportowana do wpisów eksplorera; pełny dokument źródłowy nie jest dostępny tutaj.'],
+  lore: ['Lore Canon I–IX (skrót)', './sources/DPRN_Lore_Canon_I-IX.md', 'Publiczny skrót redakcyjny; nie jest pełnym ani dosłownym odpisem dokumentu źródłowego.'],
   verdict: ['Sentence_DPRN.pdf', './media/Sentence_DPRN.pdf', 'Oryginał wyroku z 25 lipca 2041 r. Zachowano pisownię, godło, pieczęć i podpisy.'],
   flag: ['Flaga DPRN', './media/flaga.png', 'Grafika z geometrycznym godłem i pięcioramienną gwiazdą.'],
   city: ['Panorama Nickonpolu', './media/nickonpol.webp', 'Oficjalny widok stolicy DPRN nocą. W centrum widać ν Tower, a po lewej Nickonpol Congress Hall.'],
   atlas: ['Projekt 47 dystryktów', pages.atlas, 'Roboczy podział na koniec 2040 r. Granice wymagają zatwierdzenia.'],
   map: ['Mapa dystryktów', './media/dystrykty.png', 'Arkusz z powiększeniem Europy i wykazem ośrodków.'],
-  nick: ['Nickonian 0.3.0', pages.lexicon, 'Dostępne lokalnie są wybrane hasła i przykłady; pełny dokument źródłowy nie jest dostępny tutaj.'],
+  nick: ['Nickonian 0.3.0', './sources/Nickonian_0.3.0.md', 'Lokalna rekonstrukcja standardu; nie jest odzyskanym oryginałem nickonian.md.'],
   lexicon: ['Słownik 0.4.0', pages.lexicon, 'Lokalne hasła i przykłady po rundzie 101 z 23 grudnia 2026 r.'],
-  grammar: ['Gramatyka 0.4.0', pages.grammar, 'Wybrane zasady języka zapisane w eksploratorze; pełny dokument źródłowy nie jest dostępny tutaj.'],
-  phonetics: ['Fonetyka 0.4.0', pages.phonetics, 'Wpisy językowe zawierają wybrane transkrypcje; pełny dokument fonetyki nie jest dostępny tutaj.'],
-  corpus: ['Korpus 0.4.0', pages.corpus, 'Lokalne przykłady z tłumaczeniami; pełny dokument źródłowy nie jest dostępny tutaj.'],
+  grammar: ['Gramatyka 0.4.0', pages.grammar, 'Zasady gramatyczne znajdują się w lokalnej rekonstrukcji standardu języka.'],
+  phonetics: ['Fonetyka 0.4.0', pages.phonetics, 'Informacje fonetyczne znajdują się w lokalnej rekonstrukcji standardu języka.'],
+  corpus: ['Korpus 0.4.0', pages.corpus, 'Korpusowa próbka i przykłady znajdują się w lokalnej rekonstrukcji standardu języka.'],
   universe: ['DPRN Universe', pages.universe, 'Publiczny eksplorer zawiera wyeksportowane wpisy kanonu, nie pełny zestaw prywatnych materiałów.'],
   workshop: ['Warsztat ChatGPT', '', 'Brak publicznej kopii materiałów warsztatowych w tym repozytorium.'],
-  session: ['νCTL 0.1', '', 'Brak publicznej kopii projektu zasad sesji w tym repozytorium.'],
+  session: ['νCTL 0.1', './sources/DPRN_vCTL_0.1.md', 'Lokalna kopia projektu zasad działania i prowadzenia sesji.'],
   previous: ['Eksplorer 1.0', '#archive', 'Archiwum wcześniejszych zapisów z 24 listopada 2026 r. Część straciła aktualność, pozostałe wymagają potwierdzenia.'],
 };
 export const eras = [

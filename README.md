@@ -24,4 +24,4 @@ The HTML currently includes `noindex, nofollow`, so search engines are asked not
 
 ## Public source availability
 
-ChatGPT Space and Library links require access to their original account and are not public source copies. The explorer links to the matching content already exported into this repository. Sources without a local copy are identified as unavailable in the **Źródła i statusy** dialog; making those documents public requires exporting or publishing them separately.
+ChatGPT Space and Library links require access to their original account and are not public source copies. The supplied materials are available under `sources/` and linked from the **Źródła i statusy** dialog. The Lore Canon file is an editorial digest, not a verbatim complete copy; the Master Canon is reformatted. The original `nickonian.md` and Workshop materials were not supplied; Nickonian 0.3.0 is explicitly a reconstruction, not the recovered original.
