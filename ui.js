@@ -1,5 +1,6 @@
 import { entries, sources, groups } from './canon.js';
 import { dateText, edges, hrefFor, statusNames, types, viewOf, views } from './model.js';
+import { entryText, getLang, statusName, t, typeName, viewName } from './i18n.js';
 export const $=id=>document.getElementById(id);
 export const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={
@@ -23,7 +24,9 @@ const paths={
 };
 export function icon(name){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';}
 export function badge(status,partial=false){
-  return '<span class="badge '+status+'" title="'+statusNames[status]+'">'+status+(partial?' · część':'')+'</span>';
+  const title=statusName(status)||statusNames[status];
+  const part=getLang()==='en'?' · part':' · część';
+  return '<span class="badge '+status+'" title="'+escape(title)+'">'+status+(partial?part:'')+'</span>';
 }
 export function srcLink(key,section='') {
   const [name,url,description]=sources[key];
@@ -34,9 +37,11 @@ export function srcLink(key,section='') {
 }
 export function initUI(){
   document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
-  $('views').innerHTML=Object.entries(views).filter(([k])=>k!=='archive').map(([key,[name]])=>
-    '<a href="#'+key+'" data-view="'+key+'">'+icon(key)+name+'</a>').join('');
-  $('status-guide').innerHTML=Object.entries(statusNames).map(([k,v])=>'<dt>'+badge(k)+'</dt><dd>'+v+'</dd>').join('');
+  $('views').innerHTML=Object.entries(views).filter(([k])=>k!=='archive').map(([key,[name]])=>{
+    const translated=viewName(key);
+    return '<a href="#'+key+'" data-view="'+key+'">'+icon(key)+(translated?.[0]||name)+'</a>';
+  }).join('');
+  $('status-guide').innerHTML=Object.entries(statusNames).map(([k,v])=>'<dt>'+badge(k)+'</dt><dd>'+escape(statusName(k)||v)+'</dd>').join('');
   $('source-guide').innerHTML=Object.entries(sources).map(([key,[,,description]])=>'<li>'+srcLink(key)+'<p>'+description+'</p></li>').join('');
   $('sources').onclick=$('guide').onclick=()=>$('source-dialog').showModal();
   for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
@@ -54,14 +59,14 @@ function related(r){
   const links=items=>'<ul class="related-links">'+items.map(relatedLink).join('')+'</ul>';
   const fold=(title,rows)=>'<details class="fold"><summary>'+title+' ('+rows.length+')</summary>'+links(rows)+'</details>';
   let result='';
-  if (r.id==='territory')result+='<a href="#districts" data-view="districts" class="button">'+icon('districts')+'Przeglądaj dystrykty</a>';
-  if (r.type==='word')result+='<a href="#state/nickonian" data-open="nickonian" class="button">'+icon('language')+'Zasady języka</a>';
-  if (r.id==='nickonian')result+='<a href="#language" data-view="language" class="button">'+icon('language')+'Przeglądaj słownik</a>';
-  if (r.id==='k5-transfer')result+='<a href="#people" data-view="people" class="button">'+icon('people')+'Porównaj składy K5</a>';
+  if (r.id==='territory')result+='<a href="#districts" data-view="districts" class="button">'+icon('districts')+t('districtOverview')+'</a>';
+  if (r.type==='word')result+='<a href="#state/nickonian" data-open="nickonian" class="button">'+icon('language')+t('languageRulesLink')+'</a>';
+  if (r.id==='nickonian')result+='<a href="#language" data-view="language" class="button">'+icon('language')+t('languageOverview')+'</a>';
+  if (r.id==='k5-transfer')result+='<a href="#people" data-view="people" class="button">'+icon('people')+t('compareCouncil')+'</a>';
   if (primary.length)result+=links(primary);
   if (districts.length)result+=districts.length===1?links(districts):fold('Wykaz dystryktów',districts);
   if (older.length)result+=fold('Wcześniejsze warianty',older);
-  return result?'<section class="detail-section"><h3>Powiązania</h3>'+result+'</section>':'';
+  return result?'<section class="detail-section"><h3>'+t('related')+'</h3>'+result+'</section>':'';
 }
 const mediaInfo={
   map:['./media/dystrykty.png','Mapa dystryktów','Projekt granic z końca 2040 roku','./media/dystrykty.png',5400,3825],
@@ -84,48 +89,50 @@ function media(r) {
 }
 const seat = n=> n===1?'PK5':n?'K5-'+n:'Poza Radą';
 function bio(r) {
-  return '<dl class="bio">'+[['Przed sukcesją',seat(r.before)],['Po sukcesji',seat(r.after)],['Urodzenie',r.birth||'Brak daty'],['Śmierć',r.death]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+  return '<dl class="bio">'+[[t('beforeSuccession'),r.before?seat(r.before):t('outsideCouncil')],[t('afterSuccession'),r.after?seat(r.after):t('outsideCouncil')],[t('birth'),r.birth||(getLang()==='en'?'No date':'Brak daty')],[t('death'),r.death||(getLang()==='en'?'Unknown':'Nieznana')]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 }
 function note(cls,title,body){return '<aside class="note '+cls+'"><strong>'+title+'</strong><p>'+escape(body)+'</p></aside>';}
 export function detailHTML(r) {
-  const kind=r.branch==='archive'?'Archiwum 1.0':r.group?groups[r.group]:types[r.type];
+  r=entryText(r);
+  const kind=r.branch==='archive'?t('archives10'):r.group?(getLang()==='en'?{political:'State and conflicts',research:'Research and technology',personal:'K5 Council',aftermath:'After the fall'}[r.group]:groups[r.group]):typeName(r.type)||types[r.type];
   const key=['archive'].includes(r.branch)||r.type==='district'?'':r.code;
   const title=(r.type==='district'?r.code+' · ':'')+r.title;
   const subtitle=r.type==='event'?dateText(r,true):r.subtitle;
   const references=Object.entries(r.references).map(([k,section])=>'<li>'+srcLink(k,section)+'</li>').join('');
   let pre='<div class="detail-tools"><div class="kind">'+icon(viewOf(r))+' '+escape(kind)+(key?' <span>· '+escape(key)+'</span>':'')+'</div>'+
     badge(r.status,r.partial)+'<button class="icon-btn" type="button" id="copy" aria-label="Kopiuj link do wpisu" title="Kopiuj link do wpisu">'+icon('link')+'</button></div>';
-  if(r.branch==='archive')pre+='<p class="archive-note">Wariant spoza głównej osi czasu</p>';
+  if(r.branch==='archive')pre+='<p class="archive-note">'+t('archiveVariant')+'</p>';
   let body='<h2 tabindex="-1" class="detail-title">'+escape(title)+'</h2>';
   if (subtitle) body+='<p class="subtitle">'+(r.type==='event'?icon('date'):'')+escape(subtitle)+'</p>';
   if(r.type==='person')body+=bio(r);
   const leadMedia=r.type==='district'||r.media==='city';
   if(leadMedia)body+=media(r);
-  if(r.type==='district')body+='<h3 class="territorial">Proponowany zasięg</h3>';
+  if(r.type==='district')body+='<h3 class="territorial">'+t('territoryRange')+'</h3>';
   body+='<p class="summary">'+escape(r.summary)+'</p>';
   if(r.facts?.length) body+='<ul class="facts">'+r.facts.map(v=>'<li>'+escape(v)+'</li>').join('')+'</ul>';
   if(r.epitaph)body+='<p class="epitaph">„'+escape(r.epitaph)+'”<small>Inskrypcja nagrobna</small></p>';
-  if(r.open)body+=note('open','OPEN · Do ustalenia',r.open);
-  if(r.revision)body+=note('revision','Korekta źródłowa',r.revision);
+  if(r.open)body+=note('open','OPEN · '+t('openQuestion'),r.open);
+  if(r.revision)body+=note('revision',t('sourceCorrection'),r.revision);
   if(!leadMedia)body+=media(r);
-  if(r.samples?.length)body+='<section class="detail-section"><h3>Przykłady z korpusu '+badge('DRAFT')+'</h3>'+r.samples.map(([s,t])=>'<blockquote lang="art">'+escape(s)+'<p lang="pl">'+escape(t)+'</p></blockquote>').join('')+'</section>';
-  body+='<section class="detail-section"><h3>Źródła</h3><ul class="source-list">'+references+'</ul></section>'+related(r);
+  if(r.samples?.length)body+='<section class="detail-section"><h3>'+t('examples')+' '+badge('DRAFT')+'</h3>'+r.samples.map(([s,translation])=>'<blockquote lang="art">'+escape(s)+'<p lang="'+(getLang()==='en'?'en':'pl')+'">'+escape(translation)+'</p></blockquote>').join('')+'</section>';
+  body+='<section class="detail-section"><h3>'+t('sourcesHeading')+'</h3><ul class="source-list">'+references+'</ul></section>'+related(r);
   return '<div class="detail-body">'+pre+body+'</div>';
 }
 
 
 export function rowHTML(r,s,active,href) {
+  r=entryText(r);
   const isTime=s.view==='timeline', isDistrict=r.type==='district';
   let rail='',text=r.subtitle||r.summary;
   if(isTime){
     const stamp=dateText(r);
     rail='<span class="year">'+stamp+'</span><span class="rail" aria-hidden="true"></span>';
   }
-  if(isDistrict)text=r.subtitle+' · '+(r.known?'Kod z kompendium':'Proponowany kod');
+  if(isDistrict)text=r.subtitle+' · '+(r.known?t('knownCode'):t('proposedCode'));
   if(s.view==='people'&&s.seat)text=r[s.seat]===1?'PK5 · K5-1':seat(r[s.seat])+' · '+r.role;
   if(s.view==='all'&&r.type==='event')text=dateText(r)+' · '+r.summary;
   const code=isDistrict?'<span class="district-code">'+r.code+'</span>':'';
-  const tag=r.branch==='archive'?'Archiwum':s.view==='all'?types[r.type]:'';
+  const tag=r.branch==='archive'?t('archives10'):s.view==='all'?typeName(r.type)||types[r.type]:'';
   const meta=(tag?'<span class="tag">'+tag+'</span>':'')+
     (r.open&&r.status!=='OPEN'&&s.status==='OPEN'?badge('OPEN'):badge(r.status,r.partial));
   return '<li class="row '+r.type+'">'+rail+'<a href="'+escape(href)+'" data-row="'+r.id+'" '+(active?'aria-current="true"':'')+' class="record">'+
@@ -141,9 +148,9 @@ export function showMedia(key,record){
   const [,title,note,url,w,h]=mediaInfo[key];
   const port=$('zoom-port'), sheet=$('sheet');
   $('viewer-title').textContent=title;
-  $('viewer-note').textContent=key==='map'?'Wybierz kod na mapie, aby otworzyć dystrykt.':note;
+  $('viewer-note').textContent=key==='map'?t('zoomMap'):note;
   $('media-link').href=url;
-  $('media-link').textContent=key==='verdict'?'Oryginał PDF':'Otwórz oryginał';
+  $('media-link').textContent=key==='verdict'?t('originalPdf'):t('openOriginal');
   sheet.innerHTML=imageTag(key)+(key==='map'?sheets.map(d=>'<a class="hotspot" data-open="'+d.id+'" href="'+hrefFor(d)+'" style="left:'+d.x+'%;top:'+d.y+'%" title="'+d.code+' · '+d.title+'" aria-label="'+d.code+' · '+d.title+'" '+(d===record?'aria-current="true"':'')+'></a>').join(''):'');
   $('viewer').showModal();
   const base=Math.min(port.clientWidth-2,(port.clientHeight-2)*w/h,w);
