@@ -284,7 +284,7 @@ const sourceTranslations = {
   atlas:['47-District Design','Provisional division as of the end of 2040. Borders require approval.'],
   map:['District Map','Map sheet with a close-up of Europe and a list of population centers.'],
   nick:['Nickonian 0.3.0','Local reconstruction of the standard; not a recovered copy of nickonian.md.'],
-  lexicon:['Dictionary 0.4.0','Local entries and examples after round 101 on 23 December 2026.'],
+  lexicon:['Dictionary 0.4.0','3,747 entries as of round 230 (26 December 2026). Examples through round 101.'],
   grammar:['Grammar 0.4.0','Grammar rules are in the local reconstruction of the language standard.'],
   phonetics:['Phonetics 0.4.0','Phonetic information is in the local reconstruction of the language standard.'],
   corpus:['Corpus 0.4.0','Corpus samples and examples are in the local reconstruction of the language standard.'],
@@ -400,7 +400,7 @@ const wordGlosses = {
   nauseo:'nausea', negativel:'negative (less than zero)', netel:'physically clean',
   nevo:'snow', notise:'note information', notlibro:'notebook', novel:'new',
   novem:'nine', nubla:'cloud', nul:'zero', numero:'number', nunk:'now',
-  nurso:'nurse', ob:'if', ofico:'office; workplace', oklo:'eye', okto:'eight',
+  nurso:'nurse', ob:'if', ofico:'office; workplace; by extension, an agency or its staff member', oklo:'eye', okto:'eight',
   oleo:'cooking oil', om:'about; concerning (topic of speech or text)', onda:'wave',
   ordene:'put things in order', over:'above; over (not necessarily touching)', ovo:'egg',
   paciento:'patient', page:'pay (for something)', pajino:'page (of a text or book)',
@@ -418,7 +418,7 @@ const wordGlosses = {
   plore:'cry', plus:'plus (addition operator)', pluve:'rain', pluvo:'rainfall',
   pok:'little; few', poklo:'cup', pole:'polish a surface', pomo:'apple',
   ponto:'bridge', popularel:'popular; of the people', porta:'gate; door (in later drafts)',
-  porte:'carry; transport something', positivel:'positive (greater than zero)', posto:'post office',
+  porte:'carry; transport something; wear clothing', positivel:'positive (greater than zero)', posto:'post office',
   pote:'be able to; can', prando:'lunch; midday meal', precco:'request; plea',
   prekoke:'cook in advance', prepare:'prepare; get ready', pro:'for; to',
   probe:'test; try out', procento:'percent', produkto:'product (multiplication result)',
@@ -724,7 +724,7 @@ export function entryText(r) {
     const gloss=wordGlosses[r.title.toLowerCase()];
     return {
       ...r,
-      summary:gloss||'Meaning not yet translated',
+      summary:gloss || `Polish: ${r.summary}`,
       facts:[],
       samples:(r.samples||[]).map(([nickonian,polish])=>[
         nickonian,
@@ -764,7 +764,7 @@ export function viewData(key) {
     technology:['Technology','Technology','Networks, interfaces and infrastructure'],
     state:['State','State and society','Constitution, institutions, symbols and currency'],
     districts:['Districts','District atlas','Design from the end of 2040 · 5 regions'],
-    language:['Nickonian','Nickonian dictionary','Nickonian 0.4.0 · state after round 101'],
+    language:['Nickonian','Nickonian dictionary','Nickonian 0.4.0 · through round 230'],
     all:['Index','Entry index','All areas of the explorer'],
     archive:['Archive','Version 1.0 archive','Earlier variants and unconfirmed threads']
   };

@@ -12,7 +12,7 @@ export const sources = {
   atlas: ['Projekt 47 dystryktów', pages.atlas, 'Roboczy podział na koniec 2040 r. Granice wymagają zatwierdzenia.'],
   map: ['Mapa dystryktów', './media/dystrykty.png', 'Arkusz z powiększeniem Europy i wykazem ośrodków.'],
   nick: ['Nickonian 0.3.0', './sources/Nickonian_0.3.0.md', 'Lokalna rekonstrukcja standardu; nie jest odzyskanym oryginałem nickonian.md.'],
-  lexicon: ['Słownik 0.4.0', pages.lexicon, 'Lokalne hasła i przykłady po rundzie 101 z 23 grudnia 2026 r.'],
+  lexicon: ['Słownik 0.4.0', pages.lexicon, '3747 haseł po rundzie 230 (26 grudnia 2026 r.). Przykłady do rundy 101.'],
   grammar: ['Gramatyka 0.4.0', pages.grammar, 'Zasady gramatyczne znajdują się w lokalnej rekonstrukcji standardu języka.'],
   phonetics: ['Fonetyka 0.4.0', pages.phonetics, 'Informacje fonetyczne znajdują się w lokalnej rekonstrukcji standardu języka.'],
   corpus: ['Korpus 0.4.0', pages.corpus, 'Korpusowa próbka i przykłady znajdują się w lokalnej rekonstrukcji standardu języka.'],
@@ -281,7 +281,7 @@ state('education','EDU','Edukacja','Szkoły w DPRN','W programach nauczania najw
 state('alarms','SYS-ALARM','Kompleksy alarmowe','Syreny po Wojnie Unifikacyjnej','Ostatni raz syreny uruchomiono rankiem w dniu kapitulacji, 10 października 2054 roku.', '§5.3, C42',
   {facts:['W dniu uruchomienia Thanatos w 2048 roku syreny milczały.']});
 state('nickonian','LANG','Język nickoński','Nickonian · standard 0.3.0 i warsztat 0.4.0','Język o wpływach germańskich i romańskich, zapisywany alfabetem łacińskim bez znaków diakrytycznych. Motto DPRN brzmi „Unificcacion sei destina”.', '§9–10, C51–C54',
-  {aliases:['motto','hymn','nickonski','leksykon','słownik','gramatyka'],refs:{nick:'§2–6',grammar:'§1',phonetics:'§1',lexicon:'R101',corpus:'Przykłady robocze'},
+  {aliases:['motto','hymn','nickonski','leksykon','słownik','gramatyka'],refs:{nick:'§2–6',grammar:'§1',phonetics:'§1',lexicon:'R230',corpus:'Przykłady robocze'},
   facts:['Dwuznak cc wymawia się jak /k/, j jak angielskie j, a au w przybliżeniu jak o.',
     'Przymiotniki mają końcówki -al lub -el. Język nie ma rodzajników. Zwykłym wykładnikiem przeszłości jest -te, choć dla sei formą przeszłą jest san.',
     'Po upadku państwa nickoński niemal zanikł w codziennym użyciu. Zachowały się teksty urzędowe i hymn.'],
@@ -334,7 +334,7 @@ export const vocabulary = [...words].sort((a,b)=>a[0].localeCompare(b[0],'pl')).
   const [meaning,...derivation] = gloss.split('; ');
   const info = note === 'LOCKED; zbiorcza odpowiedź na zakres znaczenia' ? '' : note.replace(/^(LOCKED|KORPUS)(; | · |$)/,'').trim();
   const facts = [...derivation, info, variant?.[1]].filter(Boolean).map(s=>s.replaceAll('; ','. '));
-  const sources = {lexicon:ref==='v0.3.0'?'R101':ref};
+  const sources = {lexicon:ref==='v0.3.0'?'R230':ref};
   if (status!=='DRAFT') sources.nick = '§5';
   if (samples.length) sources.corpus = 'Przykłady użycia';
   const display = {hinntate:'czasownik o nieustalonym znaczeniu',de:'relacja przynależności (of)',ken:'z (with)',kom:'od, z (from)',waer:'operator czasu przyszłego (will)',ke:'odpowiednik angielskiego „to”'};
