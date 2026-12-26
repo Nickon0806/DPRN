@@ -9,7 +9,7 @@ export const views = {
   technology: ['Technologie','Technologie','technology','Sieci, interfejsy i infrastruktura'],
   state: ['Państwo','Państwo i społeczeństwo','state','Ustrój, instytucje, symbole i waluta'],
   districts: ['Dystrykty','Atlas dystryktów','district','Projekt na koniec 2040 roku · 5 regionów'],
-  language: ['Nickoński','Słownik nickoński','word','Nickonian 0.4.0 · stan po rundzie 101'],
+  language: ['Nickoński','Słownik nickoński','word','Nickonian 0.4.0 · stan po rundzie 230'],
   all: ['Indeks','Indeks haseł','','Wszystkie działy eksplorera'],
   archive: ['Archiwum','Archiwum wersji 1.0','','Wcześniejsze warianty i niepotwierdzone wątki'],
 };
