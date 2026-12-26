@@ -1,5 +1,6 @@
 import { entries, relations, sources, redirects, groups } from './canon.js';
 import { regions } from './atlas.js';
+import { getLang, statusName, t, typeName } from './i18n.js';
 
 export const views = {
   timeline: ['Oś czasu','Kalendarium', 'event', '2020–2110'],
@@ -29,7 +30,7 @@ export function dateText(r,full=false) {
   let s=parts[0];
   if(parts.length>1) {
     const d = new Date(Date.UTC(+parts[0],+parts[1]-1,Number(parts[2]||1)));
-    s = full || parts.length===2 ? d.toLocaleDateString('pl-PL',{year:'numeric',month:'long',day:parts[2]?'numeric':undefined}) : parts.reverse().join('.');
+    s = full || parts.length===2 ? d.toLocaleDateString(getLang()==='en'?'en-US':'pl-PL',{year:'numeric',month:'long',day:parts[2]?'numeric':undefined}) : parts.reverse().join('.');
   }
   return s+(r.end?'–'+r.end:'')+(full&&r.time?' · '+r.time:'');
 }
@@ -115,11 +116,13 @@ export function visible(s) {
 export function filterOptions(s) {
   const pool=entries.filter(r=>s.view==='archive'?r.branch==='archive':s.view==='all'||(r.type===views[s.view][2]&&r.branch!=='archive'));
   const keys=new Set(pool.flatMap(r=>Object.keys(r.references)));
-  const status=Object.fromEntries(Object.keys(statusNames).filter(k=>pool.some(r=>r.status===k||k==='OPEN'&&r.open)).map(k=>[k,k==='OPEN'?'OPEN · luki':k]));
-  if(pool.some(r=>r.revision)) status.revision='Korekty źródeł';
-  if(pool.some(r=>r.status==='CANON'))status.settled='Bez luk i korekt';
-  return {type:types,group:groups,status,source:Object.fromEntries(Object.entries(sources).filter(([k])=>keys.has(k)).map(([k,s])=>[k,s[0]])),
+  const status=Object.fromEntries(Object.keys(statusNames).filter(k=>pool.some(r=>r.status===k||k==='OPEN'&&r.open)).map(k=>[k,k==='OPEN'?(getLang()==='en'?'OPEN · gaps':'OPEN · luki'):k]));
+  if(pool.some(r=>r.revision)) status.revision=getLang()==='en'?'Source corrections':'Korekty źródeł';
+  if(pool.some(r=>r.status==='CANON'))status.settled=getLang()==='en'?'Without gaps or corrections':'Bez luk i korekt';
+  const typeLabels=Object.fromEntries(Object.entries(types).map(([k,v])=>[k,typeName(k)||v]));
+  const groupLabels=getLang()==='en'?{political:'State and conflicts',research:'Research and technology',personal:'K5 Council',aftermath:'After the fall'}:groups;
+  return {type:typeLabels,group:groupLabels,status,source:Object.fromEntries(Object.entries(sources).filter(([k])=>keys.has(k)).map(([k,s])=>[k,s[0]])),
     region:Object.fromEntries(regions.map((r,i)=>[i,i+' · '+r])),
     letter:Object.fromEntries([...new Set(entries.filter(r=>r.type==='word').map(r=>r.title[0].toLowerCase()))].map(k=>[k,k.toUpperCase()])),
-    branch:{main:'Główna',draft:'Robocza',archive:'Archiwum 1.0',every:'Wszystkie z archiwum'}};
+    branch:getLang()==='en'?{main:'Main',draft:'Draft',archive:'Archive 1.0',every:'All archive entries'}:{main:'Główna',draft:'Robocza',archive:'Archiwum 1.0',every:'Wszystkie z archiwum'}};
 }

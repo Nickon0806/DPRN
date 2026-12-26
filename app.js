@@ -1,13 +1,25 @@
 import { eras } from './canon.js';
 import { views, byId, viewOf, filterOptions, fresh, visible, route, readRoute, hrefFor } from './model.js';
 import { $, escape, initUI, icon, rowHTML, detailHTML, showMedia } from './ui.js';
+import { applyStaticTranslations, getLang, setLang, t, typeName, viewData, entryText } from './i18n.js';
 
 initUI();
+applyStaticTranslations();
+document.querySelectorAll('[data-language]').forEach(button=>{
+  button.onclick=()=>setLang(button.dataset.language);
+});
+document.addEventListener('dprn:language',()=>{
+  initUI();
+  applyStaticTranslations();
+  lastView='';
+  markupId='';
+  render();
+});
 const narrow=matchMedia('(max-width:760px)');
-const labels={
-  type:['Typ wpisu','Wszystkie typy'], group:['Temat','Wszystkie tematy'], status:['Status','Wszystkie statusy'],
-  source:['Źródło','Wszystkie źródła'], branch:['Wersja','Bieżące wpisy'],region:['Region','Wszystkie regiony'],letter:['Pierwsza litera','Wszystkie litery'],
-};
+const labelsFor=()=>({
+  type:[getLang()==='en'?'Entry type':'Typ wpisu',t('allTypes')], group:[getLang()==='en'?'Topic':'Temat',t('allTopics')], status:['Status',t('allStatuses')],
+  source:[getLang()==='en'?'Source':'Źródło',t('allSources')], branch:[getLang()==='en'?'Version':'Wersja',t('currentEntries')],region:[getLang()==='en'?'Region':'Region',t('allRegions')],letter:[getLang()==='en'?'First letter':'Pierwsza litera',t('allLetters')],
+});
 let state=readRoute(location.hash);
 let rows=[],limit=45,active=null,lastView='',markupId='',filterOpen=false;
 const plural=(n,one,few,many)=>n+' '+(n===1?one:n%10>=2 && n%10<=4 && !(n%100>=12&&n%100<=14)?few:many);
@@ -18,7 +30,7 @@ const changeURL=(push=false)=> {
   if(location.hash!==hash)history[push?'pushState':'replaceState'](null,'',hash);
 };
 function selectHTML(key,options){
-  const [label,placeholder]=labels[key];
+  const [label,placeholder]=labelsFor()[key];
   return '<label class="field"><span>'+label+'</span><select id="'+key+'" name="'+key+'"><option value="">'+placeholder+'</option>'+
     Object.entries(options[key]).map(([k,v])=>'<option value="'+k+'">'+escape(v)+'</option>').join('')+'</select></label>';
 }
@@ -30,34 +42,34 @@ function buildControls(){
   const view=state.view,options=filterOptions(state);
   let quick='',fields=['status','source'];
   if(view==='timeline'){
-    quick=quickButtons('years',[['','Całość'],...eras.map(([label,from,to])=>[from+'-'+to,label])]);
+    quick=quickButtons('years',[[ '',t('all')],...eras.map(([label,from,to])=>[from+'-'+to,label])]);
     fields.unshift('group');
   } else if (view==='people'){
-    quick=quickButtons('seat',[['','Wszyscy'],['before','Przed sukcesją'],['after','Po sukcesji']]);
+    quick=quickButtons('seat',[['',t('everyone')],['before',t('before')],['after',t('after')]]);
   } else if (view==='districts'){
-    quick='<div class="inline-search">'+localSearch('Kod lub nazwa')+'<button type="button" data-media="map" class="button">'+icon('districts')+'Mapa</button></div>'+selectHTML('region',options);
+    quick='<div class="inline-search">'+localSearch(t('districtSearch'))+'<button type="button" data-media="map" class="button">'+icon('districts')+t('map')+'</button></div>'+selectHTML('region',options);
     fields=[];
   } else if(view==='language'){
-    quick='<div class="inline-search">'+localSearch('Szukaj słowa')+'<a class="button" data-open="nickonian" href="#state/nickonian">'+icon('language')+'Zasady</a></div>'+
-      quickButtons('status',[['','Wszystkie'],['LOCKED','LOCKED'],['KORPUS','KORPUS'],['DRAFT','DRAFT']]);
+    quick='<div class="inline-search">'+localSearch(t('wordSearch'))+'<a class="button" data-open="nickonian" href="#state/nickonian">'+icon('language')+t('languageRules')+'</a></div>'+
+      quickButtons('status',[['',t('allWords')],['LOCKED','LOCKED'],['KORPUS','KORPUS'],['DRAFT','DRAFT']]);
     fields=['letter','source'];
   } else if(view==='all')fields=['type','status','source','branch'];
-  else if(view==='archive')quick='<a data-view="timeline" class="text-link" href="#timeline">Zobacz główną oś czasu</a>';
+  else if(view==='archive')quick='<a data-view="timeline" class="text-link" href="#timeline">'+t('viewAll')+'</a>';
   $('quick').innerHTML=quick;
   $('quick').hidden=!quick;
   $('filters').innerHTML=fields.map(k=>selectHTML(k,options)).join('')+(view==='timeline'?
-    '<div class="dates"><label class="field"><span>Od roku</span><input type="number" id="from" min="2020" max="2110" placeholder="2020" inputmode="numeric"></label><label class="field"><span>Do roku</span><input type="number" id="to" min="2020" max="2110" placeholder="2110" inputmode="numeric"></label></div>':'');
+    '<div class="dates"><label class="field"><span>'+t('fromYear')+'</span><input type="number" id="from" min="2020" max="2110" placeholder="2020" inputmode="numeric"></label><label class="field"><span>'+t('toYear')+'</span><input type="number" id="to" min="2020" max="2110" placeholder="2110" inputmode="numeric"></label></div>':'');
   $('toggle').hidden=!fields.length;
   if($('local'))$('local').oninput=e=>update({q:e.target.value});
 }
 function syncControls(){
   const {view,q,seat,selected,...settings}=state;
   const search=view==='all'?q:'';
-  if($('branch'))$('branch').options[0].textContent=search?'Wszystkie z archiwum':'Bieżące wpisy';
+  if($('branch'))$('branch').options[0].textContent=search?(getLang()==='en'?'All archive entries':'Wszystkie z archiwum'):t('currentEntries');
   if($('query').value!==search)$('query').value=search;
   if($('local')&&$('local').value!==q)$('local').value=q;
   const advanced=Object.entries(settings).filter(([k,v])=>v && k!=='from' && k!=='to' && $('filters').querySelector('#'+k)).length + Number(!!(state.from||state.to));
-  $('filter-label').textContent=advanced?'Filtry ('+advanced+')':'Filtry';
+  $('filter-label').textContent=advanced?t('filters')+' ('+advanced+')':t('filters');
   $('toggle').setAttribute('aria-expanded',filterOpen);
   $('filters').hidden=!filterOpen||$('toggle').hidden;
   for(const field of document.querySelectorAll('.filter-panel select,.dates input')) {
@@ -89,7 +101,7 @@ function listHTML(start,end){
 function showMore(){
   const more=$('more');
   more.hidden=limit>=rows.length;
-  if(!more.hidden)more.textContent='Pokaż kolejne '+Math.min(rows.length-limit,45)+' z '+(rows.length-limit);
+  if(!more.hidden)more.textContent=(getLang()==='en'?'Show next ':'Pokaż kolejne ')+Math.min(rows.length-limit,45)+(getLang()==='en'?' of ':' z ')+(rows.length-limit);
 }
 function display(focus=false){
   const reader=$('reader');
@@ -112,7 +124,9 @@ function display(focus=false){
 }
 function render({focus=false,locate=false}={}){
   const view=state.view;
-  const [label,title,,caption]=views[view];
+  const original=views[view];
+  const viewDataForView=viewData(view);
+  const [label,title,,caption]=(viewDataForView||original);
   const changed=lastView!==view;
   if(changed){
     for(const a of $('views').querySelectorAll('a')){
@@ -129,17 +143,19 @@ function render({focus=false,locate=false}={}){
   const favourite=view==='timeline'&&!state.q&&!state.group&&!state.status&&!state.source&&!state.from&&!state.to?'godzina-n':'';
   active=position!==-1?rows[position]:rows.find(r=>r.id===favourite)||rows[0];
   limit=Math.max(limit,position+1);
-  document.title=(state.selected?active.title+' · ':view!=='timeline'?label+' · ':'')+'DPRN Canon Explorer';
-  $('view-title').textContent=view==='all'&&state.q?'Wyniki wyszukiwania':title;
+  const activeText=entryText(active);
+  document.title=(state.selected?activeText.title+' · ':view!=='timeline'?label+' · ':'')+'DPRN Canon Explorer';
+  $('view-title').textContent=view==='all'&&state.q?t('searchResults'):title;
   $('view-caption').textContent=view==='all'&&state.q?'„'+state.q+'”':caption;
   $('view-caption').classList.toggle('years-caption',view==='timeline');
   syncControls();
-  const count=view==='language'?plural(rows.length,'hasło','hasła','haseł'):view==='people'?plural(rows.length,'osoba','osoby','osób'):plural(rows.length,'wpis','wpisy','wpisów');
+  const word=t(view==='language'?'wordsWord':view==='people'?'peopleWord':'entriesWord');
+  const count=getLang()==='en'?(rows.length+' '+(rows.length===1?word.one:word.many)):plural(rows.length,word.one,word.few,word.many);
   $('record-count').textContent=count;
   $('records').className='records '+view;
   $('records').innerHTML=listHTML(0,limit);
   $('empty').hidden=!!rows.length;
-  $('empty-text').textContent=state.from&&state.to&&+state.from>+state.to?'Początek przedziału wypada po jego końcu. Zmień zakres lat.':'Spróbuj innej nazwy lub zmień filtry.';
+  $('empty-text').textContent=state.from&&state.to&&+state.from>+state.to?t('invalidRange'):t('noResultsText');
   showMore();display(focus);
   if(locate && !narrow.matches && position!==-1) {
     const item=rowAnchor(active.id);
@@ -160,7 +176,8 @@ function closeRecord(){
   const anchor=rowAnchor(state.selected);
   state.selected='';changeURL();
   if($('reader').open)$('reader').close();
-  document.title=views[state.view][0]+' · DPRN Canon Explorer';
+  const closeView=viewData(state.view)||views[state.view];
+  document.title=closeView[0]+' · DPRN Canon Explorer';
   if(anchor){anchor.scrollIntoView({block:'nearest'});anchor.focus({preventScroll:true})}
 }
 $('reader').addEventListener('cancel',e=>{e.preventDefault();closeRecord()});
@@ -198,7 +215,7 @@ async function copyLink(){
   try{
     await navigator.clipboard.writeText(url);
     const msg=$('message');
-    msg.textContent='Skopiowano link';msg.hidden=false;
+    msg.textContent=t('copied');msg.hidden=false;
     if($('reader').open)$('reader').append(msg);else document.body.append(msg);
     clearTimeout(timer);timer=setTimeout(()=>{msg.hidden=true},2000);
   }catch{
