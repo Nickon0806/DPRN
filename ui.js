@@ -1,6 +1,6 @@
 import { entries, sources, groups } from './canon.js';
 import { dateText, edges, hrefFor, statusNames, types, viewOf, views } from './model.js';
-import { entryText, getLang, statusName, t, typeName, viewName } from './i18n.js';
+import { entryText, getLang, sourceData, statusName, t, typeName, viewName } from './i18n.js';
 export const $=id=>document.getElementById(id);
 export const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={
@@ -29,11 +29,12 @@ export function badge(status,partial=false){
   return '<span class="badge '+status+'" title="'+escape(title)+'">'+status+(partial?part:'')+'</span>';
 }
 export function srcLink(key,section='') {
-  const [name,url,description]=sources[key];
+  const [name,url,description]=sourceData(key,sources[key]);
+  const sectionText=getLang()==='en'?section.replace(/^s\.\s*/i,'p. '):section;
   const label=url
     ? '<a href="'+escape(url)+'" title="'+escape(description)+'" '+(url[0]==='#'?'data-route':'target="_blank" rel="noopener noreferrer"')+'>'+escape(name)+'</a>'
-    : '<span class="source-unavailable" title="'+escape(description)+'">'+escape(name)+' <small>· niedostępne publicznie</small></span>';
-  return label+(section?' <span>'+escape(section)+'</span>':'');
+    : '<span class="source-unavailable" title="'+escape(description)+'">'+escape(name)+' <small>· '+t('unavailable')+'</small></span>';
+  return label+(section?' <span>'+escape(sectionText)+'</span>':'');
 }
 export function initUI(){
   document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
@@ -42,14 +43,18 @@ export function initUI(){
     return '<a href="#'+key+'" data-view="'+key+'">'+icon(key)+(translated?.[0]||name)+'</a>';
   }).join('');
   $('status-guide').innerHTML=Object.entries(statusNames).map(([k,v])=>'<dt>'+badge(k)+'</dt><dd>'+escape(statusName(k)||v)+'</dd>').join('');
-  $('source-guide').innerHTML=Object.entries(sources).map(([key,[,,description]])=>'<li>'+srcLink(key)+'<p>'+description+'</p></li>').join('');
+  $('source-guide').innerHTML=Object.entries(sources).map(([key,source])=>{
+    const [, ,description]=sourceData(key,source);
+    return '<li>'+srcLink(key)+'<p>'+description+'</p></li>';
+  }).join('');
   $('sources').onclick=$('guide').onclick=()=>$('source-dialog').showModal();
   for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
 }
 function relatedLink([r,note]){
-  const label = r.branch==='archive'?'Archiwum':r.type==='district'?r.code:types[r.type];
+  r=entryText(r);
+  const label = r.branch==='archive'?t('archives10'):r.type==='district'?r.code:typeName(r.type)||types[r.type];
   return '<li><a href="'+hrefFor(r)+'" data-open="'+r.id+'"><span class="link-type">'+icon(viewOf(r))+' '+label+'</span><span class="link-title">'+escape(r.title)+
-    (r.status==='DRAFT'?' <small>DRAFT</small>':'')+'<span class="link-note">'+escape(note)+'</span></span></a></li>';
+    (r.status==='DRAFT'?' <small>DRAFT</small>':'')+(getLang()==='en'?'':'<span class="link-note">'+escape(note)+'</span>')+'</span></a></li>';
 }
 function related(r){
   const list=edges.get(r.id);
@@ -64,8 +69,8 @@ function related(r){
   if (r.id==='nickonian')result+='<a href="#language" data-view="language" class="button">'+icon('language')+t('languageOverview')+'</a>';
   if (r.id==='k5-transfer')result+='<a href="#people" data-view="people" class="button">'+icon('people')+t('compareCouncil')+'</a>';
   if (primary.length)result+=links(primary);
-  if (districts.length)result+=districts.length===1?links(districts):fold('Wykaz dystryktów',districts);
-  if (older.length)result+=fold('Wcześniejsze warianty',older);
+  if (districts.length)result+=districts.length===1?links(districts):fold(t('districtList'),districts);
+  if (older.length)result+=fold(t('earlierVariants'),older);
   return result?'<section class="detail-section"><h3>'+t('related')+'</h3>'+result+'</section>':'';
 }
 const mediaInfo={
@@ -74,18 +79,29 @@ const mediaInfo={
   flag:['./media/flaga.png','Flaga DPRN','Wariant z geometrycznym godłem','./media/flaga.png',1672,941],
   verdict:['./media/wyrok.png','Wyrok Laury','§ a. I P 1/41 · 25 lipca 2041','./media/Sentence_DPRN.pdf',724,1024],
 };
+const mediaText={
+  map:['District Map','District boundary proposal from late 2040'],
+  city:['Official panorama of Nickonpol','Nighttime panorama of Nickonpol, with ν Tower in the center and the congress hall on the left.'],
+  flag:['DPRN Flag','Variant with geometric coat of arms'],
+  verdict:['Laura’s Judgment','§ a. I P 1/41 · 25 July 2041']
+};
+function mediaData(key) {
+  const [src,title,note,url,w,h,alt=title]=mediaInfo[key];
+  const translated=getLang()==='en'?mediaText[key]:null;
+  return {src,title:translated?.[0]||title,note:translated?.[1]||note,url,w,h,alt:key==='city'&&getLang()==='en'?translated[1]:alt};
+}
 function imageTag(key){
-  const [src,title,,,w,h,alt=title]=mediaInfo[key];
+  const {src,title,w,h,alt}=mediaData(key);
   return '<img src="'+src+'" alt="'+escape(alt)+'" width="'+w+'" height="'+h+'">';
 }
 function media(r) {
   const key=r.media;
   if(!key)return '';
-  const [,title,note,url]=mediaInfo[key];
+  const {title,note,url}=mediaData(key);
   const marker = r.x ? '<span aria-hidden="true" class="marker" style="left:'+r.x+'%;top:'+r.y+'%"></span>':'';
-  return '<figure class="media '+key+'"><button class="preview" type="button" aria-label="Powiększ · '+title+'" data-media="'+key+'">'+
+  return '<figure class="media '+key+'"><button class="preview" type="button" aria-label="'+t('zoom')+' · '+title+'" data-media="'+key+'">'+
     '<span class="sheet">'+imageTag(key)+marker+'</span>'+icon('expand')+'</button>'+
-    '<figcaption>'+note+(key==='verdict'?' · <a target="_blank" rel="noopener" href="'+url+'">Oryginał PDF</a>':'')+'</figcaption></figure>';
+    '<figcaption>'+note+(key==='verdict'?' · <a target="_blank" rel="noopener" href="'+url+'">'+t('originalPdf')+'</a>':'')+'</figcaption></figure>';
 }
 const seat = n=> n===1?'PK5':n?'K5-'+n:'Poza Radą';
 function bio(r) {
@@ -100,7 +116,7 @@ export function detailHTML(r) {
   const subtitle=r.type==='event'?dateText(r,true):r.subtitle;
   const references=Object.entries(r.references).map(([k,section])=>'<li>'+srcLink(k,section)+'</li>').join('');
   let pre='<div class="detail-tools"><div class="kind">'+icon(viewOf(r))+' '+escape(kind)+(key?' <span>· '+escape(key)+'</span>':'')+'</div>'+
-    badge(r.status,r.partial)+'<button class="icon-btn" type="button" id="copy" aria-label="Kopiuj link do wpisu" title="Kopiuj link do wpisu">'+icon('link')+'</button></div>';
+    badge(r.status,r.partial)+'<button class="icon-btn" type="button" id="copy" aria-label="'+t('copyLink')+'" title="'+t('copyLink')+'">'+icon('link')+'</button></div>';
   if(r.branch==='archive')pre+='<p class="archive-note">'+t('archiveVariant')+'</p>';
   let body='<h2 tabindex="-1" class="detail-title">'+escape(title)+'</h2>';
   if (subtitle) body+='<p class="subtitle">'+(r.type==='event'?icon('date'):'')+escape(subtitle)+'</p>';
@@ -110,7 +126,7 @@ export function detailHTML(r) {
   if(r.type==='district')body+='<h3 class="territorial">'+t('territoryRange')+'</h3>';
   body+='<p class="summary">'+escape(r.summary)+'</p>';
   if(r.facts?.length) body+='<ul class="facts">'+r.facts.map(v=>'<li>'+escape(v)+'</li>').join('')+'</ul>';
-  if(r.epitaph)body+='<p class="epitaph">„'+escape(r.epitaph)+'”<small>Inskrypcja nagrobna</small></p>';
+  if(r.epitaph)body+='<p class="epitaph">“'+escape(r.epitaph)+'”<small>'+t('epitaph')+'</small></p>';
   if(r.open)body+=note('open','OPEN · '+t('openQuestion'),r.open);
   if(r.revision)body+=note('revision',t('sourceCorrection'),r.revision);
   if(!leadMedia)body+=media(r);
@@ -145,13 +161,13 @@ export function rowHTML(r,s,active,href) {
 let currentMedia;
 const sheets=entries.filter(r=>r.type==='district');
 export function showMedia(key,record){
-  const [,title,note,url,w,h]=mediaInfo[key];
+  const {title,note,url,w,h}=mediaData(key);
   const port=$('zoom-port'), sheet=$('sheet');
   $('viewer-title').textContent=title;
   $('viewer-note').textContent=key==='map'?t('zoomMap'):note;
   $('media-link').href=url;
   $('media-link').textContent=key==='verdict'?t('originalPdf'):t('openOriginal');
-  sheet.innerHTML=imageTag(key)+(key==='map'?sheets.map(d=>'<a class="hotspot" data-open="'+d.id+'" href="'+hrefFor(d)+'" style="left:'+d.x+'%;top:'+d.y+'%" title="'+d.code+' · '+d.title+'" aria-label="'+d.code+' · '+d.title+'" '+(d===record?'aria-current="true"':'')+'></a>').join(''):'');
+  sheet.innerHTML=imageTag(key)+(key==='map'?sheets.map(d=>'<a class="hotspot" data-open="'+d.id+'" href="'+hrefFor(d)+'" style="left:'+d.x+'%;top:'+d.y+'%" title="'+d.code+' · '+entryText(d).title+'" aria-label="'+d.code+' · '+entryText(d).title+'" '+(d===record?'aria-current="true"':'')+'></a>').join(''):'');
   $('viewer').showModal();
   const base=Math.min(port.clientWidth-2,(port.clientHeight-2)*w/h,w);
   const initial=key==='map'?Math.max(1,Math.min(4,1400/base)):1;
