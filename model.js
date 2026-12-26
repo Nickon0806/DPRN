@@ -1,6 +1,6 @@
 import { entries, relations, sources, redirects, groups } from './canon.js';
 import { regions } from './atlas.js';
-import { getLang, statusName, t, typeName } from './i18n.js';
+import { getLang, groupLabel, regionLabel, sourceData, statusName, typeName } from './i18n.js';
 
 export const views = {
   timeline: ['Oś czasu','Kalendarium', 'event', '2020–2110'],
@@ -120,9 +120,9 @@ export function filterOptions(s) {
   if(pool.some(r=>r.revision)) status.revision=getLang()==='en'?'Source corrections':'Korekty źródeł';
   if(pool.some(r=>r.status==='CANON'))status.settled=getLang()==='en'?'Without gaps or corrections':'Bez luk i korekt';
   const typeLabels=Object.fromEntries(Object.entries(types).map(([k,v])=>[k,typeName(k)||v]));
-  const groupLabels=getLang()==='en'?{political:'State and conflicts',research:'Research and technology',personal:'K5 Council',aftermath:'After the fall'}:groups;
-  return {type:typeLabels,group:groupLabels,status,source:Object.fromEntries(Object.entries(sources).filter(([k])=>keys.has(k)).map(([k,s])=>[k,s[0]])),
-    region:Object.fromEntries(regions.map((r,i)=>[i,i+' · '+r])),
+  const groupLabels=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,groupLabel(k)||v]));
+  return {type:typeLabels,group:groupLabels,status,source:Object.fromEntries(Object.entries(sources).filter(([k])=>keys.has(k)).map(([k,s])=>[k,sourceData(k,s)[0]])),
+    region:Object.fromEntries(regions.map((r,i)=>[i,i+' · '+regionLabel(i)])),
     letter:Object.fromEntries([...new Set(entries.filter(r=>r.type==='word').map(r=>r.title[0].toLowerCase()))].map(k=>[k,k.toUpperCase()])),
     branch:getLang()==='en'?{main:'Main',draft:'Draft',archive:'Archive 1.0',every:'All archive entries'}:{main:'Główna',draft:'Robocza',archive:'Archiwum 1.0',every:'Wszystkie z archiwum'}};
 }

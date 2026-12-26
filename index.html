@@ -43,7 +43,7 @@
       </div>
     </section>
     <section class="shell archive" id="workspace" data-i18n-aria="archiveLabel" aria-label="Eksplorer kanonu" tabindex="-1">
-      <nav class="views" id="views" aria-label="Działy"></nav>
+      <nav class="views" id="views" data-i18n-aria="sections" aria-label="Działy"></nav>
       <div class="workspace">
         <section class="browse" aria-labelledby="view-title">
           <div class="view-header">
@@ -65,7 +65,7 @@
           <div id="empty" class="empty" hidden><h3 data-i18n="noResults">Brak wyników</h3><p id="empty-text"></p><button class="button" id="reset-empty" data-i18n="clearFilters">Wyczyść filtry</button></div>
           <button type="button" class="button" hidden id="more">Pokaż więcej</button>
         </section>
-        <aside id="panel" aria-label="Szczegóły wpisu">
+        <aside id="panel" data-i18n-aria="recordDetails" aria-label="Szczegóły wpisu">
           <article id="detail" class="detail"></article>
         </aside>
       </div>
@@ -81,7 +81,7 @@
   <dialog id="source-dialog" aria-labelledby="sources-title">
     <div class="dialog-header"><h2 id="sources-title" data-i18n="sourceStatus">Źródła i statusy</h2><button type="button" data-close data-i18n-aria="closeSources" aria-label="Zamknij źródła"><span data-icon="close"></span></button></div>
     <div class="dialog-scroll">
-      <p class="muted stamp">Master Canon 2.0 RC1 · 23 grudnia 2026</p>
+      <p class="muted stamp">Master Canon 2.0 RC1 · <span data-i18n="stampDate">23 grudnia 2026</span></p>
       <p data-i18n="sourceIntro">W pierwszej kolejności obowiązują decyzje autora i zatwierdzone materiały w zakresie, który dokumentują. Master Canon 2.0 rozstrzyga rozbieżności ze starszymi tomami.</p>
       <div class="actions"><a href="#archive" data-view="archive" class="button" data-i18n="archiveFooter">Archiwum 1.0</a><a href="#all?status=OPEN" class="button" data-route data-i18n="canonGaps">Luki w kanonie</a><a href="#all?status=revision" class="button" data-route data-i18n="sourceCorrections">Korekty źródeł</a></div>
       <dl id="status-guide"></dl>

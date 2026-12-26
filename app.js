@@ -220,7 +220,7 @@ async function copyLink(){
     clearTimeout(timer);timer=setTimeout(()=>{msg.hidden=true},2000);
   }catch{
     let input=$('manual-copy');
-    if(!input){input=document.createElement('input');input.id='manual-copy';input.readOnly=true;input.setAttribute('aria-label','Link do skopiowania');article.querySelector('.detail-tools').after(input)}
+    if(!input){input=document.createElement('input');input.id='manual-copy';input.readOnly=true;input.setAttribute('aria-label',getLang()==='en'?'Link to copy':'Link do skopiowania');article.querySelector('.detail-tools').after(input)}
     input.value=url;input.select();
   }
 }
@@ -241,7 +241,7 @@ document.addEventListener('click',e=>{
       state.selected=id;changeURL(true);
       $('records').querySelector('[aria-current]')?.removeAttribute('aria-current');
       link.setAttribute('aria-current','true');active=byId.get(id);
-      document.title=active.title+' · DPRN Canon Explorer';display(true);
+      document.title=entryText(active).title+' · DPRN Canon Explorer';display(true);
     }else if(d.open){
       const r=byId.get(d.open);go(fresh(viewOf(r),r.id));
     }else go(readRoute(link.hash));
