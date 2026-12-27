@@ -1,6 +1,6 @@
 # DPRN Canon Explorer
 
-Main page of the SPRN canon explorer.
+Main page of the DPRN canon explorer.
 
 A static site built with native HTML, CSS, and JavaScript modules. No build step or package installation is required.
 
