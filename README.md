@@ -14,6 +14,12 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+## Update the Nickonian dictionary
+
+Add each headword and its Polish definition to `lexicon.js`. In `lexicon-en.js`, use the lowercase headword as the key for its English meaning. Separate distinct meanings with `;` so each one can be found by an exact search.
+
+Run `node --test` with Node.js 24 to check English coverage, search in both languages, and language switching. The site itself needs no Node.js installation.
+
 ## Deploy to GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` publishes the repository root to GitHub Pages whenever changes are pushed to `main`. It can also be started manually from the repository's **Actions** tab.

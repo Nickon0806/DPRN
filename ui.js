@@ -1,6 +1,6 @@
 import { entries, sources, groups } from './canon.js';
 import { dateText, edges, hrefFor, statusNames, types, viewOf, views } from './model.js';
-import { entryText, getLang, sourceData, statusName, t, typeName, viewName } from './i18n.js';
+import { entryText, getLang, sourceData, sourceSection, statusLabel, statusName, t, typeName, viewData } from './i18n.js';
 export const $=id=>document.getElementById(id);
 export const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={
@@ -25,12 +25,12 @@ const paths={
 export function icon(name){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';}
 export function badge(status,partial=false){
   const title=statusName(status)||statusNames[status];
-  const part=getLang()==='en'?' · part':' · część';
-  return '<span class="badge '+status+'" title="'+escape(title)+'">'+status+(partial?part:'')+'</span>';
+  const part=getLang()==='en'?' · partial':' · część';
+  return '<span class="badge '+status+'" title="'+escape(title)+'">'+statusLabel(status)+(partial?part:'')+'</span>';
 }
 export function srcLink(key,section='') {
   const [name,url,description]=sourceData(key,sources[key]);
-  const sectionText=getLang()==='en'?section.replace(/^s\.\s*/i,'p. '):section;
+  const sectionText=sourceSection(section);
   const label=url
     ? '<a href="'+escape(url)+'" title="'+escape(description)+'" '+(url[0]==='#'?'data-route':'target="_blank" rel="noopener noreferrer"')+'>'+escape(name)+'</a>'
     : '<span class="source-unavailable" title="'+escape(description)+'">'+escape(name)+' <small>· '+t('unavailable')+'</small></span>';
@@ -39,7 +39,7 @@ export function srcLink(key,section='') {
 export function initUI(){
   document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
   $('views').innerHTML=Object.entries(views).filter(([k])=>k!=='archive').map(([key,[name]])=>{
-    const translated=viewName(key);
+    const translated=viewData(key);
     return '<a href="#'+key+'" data-view="'+key+'">'+icon(key)+(translated?.[0]||name)+'</a>';
   }).join('');
   $('status-guide').innerHTML=Object.entries(statusNames).map(([k,v])=>'<dt>'+badge(k)+'</dt><dd>'+escape(statusName(k)||v)+'</dd>').join('');
@@ -88,7 +88,8 @@ const mediaText={
 function mediaData(key) {
   const [src,title,note,url,w,h,alt=title]=mediaInfo[key];
   const translated=getLang()==='en'?mediaText[key]:null;
-  return {src,title:translated?.[0]||title,note:translated?.[1]||note,url,w,h,alt:key==='city'&&getLang()==='en'?translated[1]:alt};
+  const altText=translated ? translated[key==='city'?1:0] : alt;
+  return {src,title:translated?.[0]||title,note:translated?.[1]||note,url,w,h,alt:altText};
 }
 function imageTag(key){
   const {src,title,w,h,alt}=mediaData(key);
@@ -103,7 +104,7 @@ function media(r) {
     '<span class="sheet">'+imageTag(key)+marker+'</span>'+icon('expand')+'</button>'+
     '<figcaption>'+note+(key==='verdict'?' · <a target="_blank" rel="noopener" href="'+url+'">'+t('originalPdf')+'</a>':'')+'</figcaption></figure>';
 }
-const seat = n=> n===1?'PK5':n?'K5-'+n:'Poza Radą';
+const seat = n=> n===1?'PK5':n?'K5-'+n:t('outsideCouncil');
 function bio(r) {
   return '<dl class="bio">'+[[t('beforeSuccession'),r.before?seat(r.before):t('outsideCouncil')],[t('afterSuccession'),r.after?seat(r.after):t('outsideCouncil')],[t('birth'),r.birth||(getLang()==='en'?'No date':'Brak daty')],[t('death'),r.death||(getLang()==='en'?'Unknown':'Nieznana')]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 }

@@ -1,4 +1,5 @@
 import { examples } from './lexicon.js';
+import { wordGlosses } from './lexicon-en.js';
 
 export const languages = { pl: 'PL', en: 'EN' };
 
@@ -110,7 +111,7 @@ const entryTranslations = {
   ,'nu-tower': {subtitle:'K5 headquarters in Nickonpol', summary:'The Council of Five met here until the final months of DPRN. The building became a museum after the surrender.'}
   ,'gamma-9': {subtitle:'Praszka · isolated environment', summary:'Laura’s digital instance operated in this environment from 2041 to 2055.'}
   ,'larengrad': {subtitle:'Former Madrid · FRN capital', summary:'The capital of four rebel districts. The siege of the city and Laura’s capture ended the 2041 rebellion.'}
-  ,'cemetery': {subtitle:'Memorial site', summary:'The graves of the five original members bear English inscriptions. Mirella’s grave has no inscription.'}
+  ,'cemetery': {title:'K5 Cemetery', subtitle:'Memorial site', summary:'The graves of the five original members bear English inscriptions. Mirella’s grave has no inscription.'}
   ,'nch': {subtitle:'NCH · former Spodek', summary:'The former Spodek arena in Katowice was converted into a congress hall in central Nickonpol.'}
   ,'nu-ai': {subtitle:'SYS-νAI-001 · Alpha Base', summary:'A hybrid of biological, digital, and quantum systems. It analyzed data, supported administration, and coordinated DPRN infrastructure.'}
   ,'nu-net': {subtitle:'Central control and communications network', summary:'Connected state systems with the K5 and the administration. It had separate civilian and military layers.'}
@@ -119,12 +120,12 @@ const entryTranslations = {
   ,'ssn': {subtitle:'Artificial Neural Network', summary:'The biological interface between the chip and the body. It operated independently of ν-AI and remained functional after Thanatos.'}
   ,'hades': {subtitle:'Research program', summary:'H-7 focused on neuroplasticity. A year later, H-8 led to the creation of the first ν-AI core.'}
   ,'amind': {subtitle:'Gamma-9 · 2041–2055', summary:'A digital representation of Laura’s personality, hosted in an isolated environment in Praszka.'}
-  ,'thanatos-protocol': {subtitle:'PROC-THANATOS-001', summary:'An irreversible procedure to destroy ν-AI, authorized solely by PK5.'}
+  ,'thanatos-protocol': {title:'Thanatos Protocol', subtitle:'PROC-THANATOS-001', summary:'An irreversible procedure to destroy ν-AI, authorized solely by PK5.'}
   ,'vctl': {subtitle:'Administrative environment', summary:'Operators managed DPRN systems using natural-language commands. PK5 could also issue commands mentally.'}
-  ,'masks': {subtitle:'K5, MP, and military', summary:'K5 members wore white masks. The MP gendarmerie wore black, while military mask colors varied by unit.'}
+  ,'masks': {title:'Masks', subtitle:'K5, MP, and military', summary:'K5 members wore white masks. The MP gendarmerie wore black, while military mask colors varied by unit.'}
   ,'sin': {subtitle:'DPRN system legacy · 2054–2100', summary:'After the surrender, some technology survived in a decentralized world. Disconnecting the infrastructure took decades.'}
   ,'fsd': {subtitle:'Road transport', summary:'Vehicles automatically formed an emergency corridor. The system could also take over driving in dangerous situations.'}
-  ,'vctl-draft': {subtitle:'Rules proposal · 23 December 2026', summary:'In the proposal, an operator can distinguish message delivery from confirmation that the recipient carried out the command.'}
+  ,'vctl-draft': {title:'νCTL Sessions', subtitle:'Rules proposal · 23 December 2026', summary:'In the proposal, an operator can distinguish message delivery from confirmation that the recipient carried out the command.'}
   ,'dprn': {subtitle:'Democratic People Republic of Nickonia', summary:'A totalitarian technocratic state with its capital in Nickonpol. It existed from 27 July 2036 to 10 October 2054.'}
   ,'k5-transfer': {title:'Council of Five', subtitle:'Succession in 2041', summary:'K5 members had formally equal votes. In practice, PK5 had the greatest influence over the state.'}
   ,'frn': {subtitle:'Federal Republic of Nickonia', summary:'A separatist state led by Laura Nikto, comprising four districts with its capital in Larengrad.'}
@@ -136,8 +137,8 @@ const entryTranslations = {
   ,'ministries': {subtitle:'Ministry of National Security', title:'KPSN and APSN', summary:'The KPSN central intelligence agency was headquartered in Nickonpol. APSN structures operating in the districts reported to it.'}
   ,'mp': {subtitle:'Militarel Policia', summary:'DPRN military police. Its officers wore black masks.'}
   ,'nho': {subtitle:'Nickonian Health Organization', summary:'The institution overseeing healthcare in DPRN.'}
-  ,'education': {subtitle:'Schools in DPRN', summary:'Curricula placed the greatest emphasis on mathematics, computer science, engineering, and the natural sciences.'}
-  ,'alarms': {subtitle:'Sirens after the Unification War', summary:'The sirens last sounded on the morning of the surrender, 10 October 2054.'}
+  ,'education': {title:'Education', subtitle:'Schools in DPRN', summary:'Curricula placed the greatest emphasis on mathematics, computer science, engineering, and the natural sciences.'}
+  ,'alarms': {title:'Alarm Complexes', subtitle:'Sirens after the Unification War', summary:'The sirens last sounded on the morning of the surrender, 10 October 2054.'}
   ,'nickonian': {subtitle:'Nickonian · standards 0.3.0 and workshop 0.4.0', title:'Nickonian Language', summary:'A language with Germanic and Romance influences, written in the Latin alphabet without diacritics. DPRN’s motto is “Unificcacion sei destina”.'}
   ,'prewar-crisis': {title:'Prewar Crisis', summary:'The first version of the explorer records a crisis in 2035.'}
   ,'k5-marriage': {title:'Nicco and Paulin’s Wedding', summary:'An earlier chronology places Nicco and Paulin’s marriage in 2043.'}
@@ -151,6 +152,16 @@ const entryTranslations = {
 };
 
 const entryDetailTranslations = {
+  'word-accto': {facts:['The plural “acctes” means “acts”.']},
+  'word-cifra': {facts:['The proposed plural is “cifres”.']},
+  'word-debore': {facts:['The confirmed past tense is “deborte”.']},
+  'word-fammilira': {facts:['The confirmed past tense is “fammilirte”.']},
+  'word-hinntate': {facts:['The judgment also uses the spelling “hinnate”.'],open:'This is a verb. Its exact meaning remains unconfirmed.'},
+  'word-hinntatel': {facts:['The judgment also uses the spelling “hinnatel”.'],open:'Its use as a noun is confirmed. Its use as an adjective remains open.'},
+  'word-penitaro': {open:'It is unclear whether this means punishment in general or specifically a court-imposed penalty.'},
+  'word-persono': {facts:['The original judgment uses “persone”. The standard form is “persono”.']},
+  'word-sei': {facts:['The irregular past tense is “san”.']},
+  'word-sholte': {open:'The meaning is confirmed. The part of speech and base form remain open.'},
   'dprn-project': {facts:['This date comes from the project’s history. In the story, DPRN exists from 2036 to 2054.']},
   'laura-abduction': {facts:['The main chronology gives separate dates for Laura’s abduction and her participation in the experiment.']},
   'hades-7': {facts:['Laura developed extreme neuroplasticity. A year later, the same program produced the first ν-AI core.'],open:'The effect of H-7 on Laura’s decision to rebel has not been established.'},
@@ -295,183 +306,25 @@ const sourceTranslations = {
 };
 
 const regionsEn = ['Europe','North America','South America','Asia and Oceania','Africa'];
-const wordGlosses = {
-  accto:'act', accva:'water', aduk:'still', alio:'other; next', ambule:'walk', amiko:'friend',
-  ante:'before (time)', anteheri:'the day before yesterday', apre:'open', at:'at (a specific time)',
-  aterio:'court', aucco:'everything', aude:'hear', auscculte:'listen', aut:'or', avo:'grandparent',
-  bei:'near; at someone’s place', bella:'war', biblioteka:'library', bive:'drink', bonel:'good',
-  ccape:'understand', celo:'biological cell', centro:'center; spatial middle', cifra:'digit; numeral',
-  ciklo:'cycle', citro:'lemon', dat:'that (introduces a statement)', datum:'date', dave:'give',
-  de:'of', debilel:'weak; low in strength or intensity', debore:'must; require', deccrete:'rule; decree',
-  deccreto:'decision; decree; ruling', dece:'should; be appropriate', dekem:'ten', democcratikel:'democratic',
-  des:'day', destina:'destiny', di:'you', dicce:'say', dicco:'an utterance; act of saying something',
-  diske:'learn; acquire knowledge or a skill', domal:'domestic', domo:'home; house', don:'until',
-  dorme:'sleep', dormo:'sleeping', dube:'doubt', dum:'while', duo:'two', dur:'during; for the duration of',
-  ede:'eat', edukacion:'education; process of learning', eje:'need', ekspekte:'wait for someone or something',
-  eksplike:'explain', ekst:'outside; beyond', el:'he; she; it (neutral pronoun)', en:'and', eno:'against',
-  entre:'between; among', errandel:'former; previous', esto:'this (nearby)', execcution:'execution',
-  fabrika:'factory', fabrikal:'factory-related', fammilira:'meet; get acquainted', fammilo:'family',
-  fenstra:'window', filio:'child; offspring', fine:'finish', fortel:'strong', fratro:'brother',
-  fridel:'cold', fronte:'in front of; spatially before', governo:'government',
-  grandel:'large; physically big', grat:'thanks', have:'have', heri:'yesterday', hodes:'today',
-  hora:'hour', hortal:'garden-related', horto:'garden', idikteo:'judgment; edict', ilo:'that (far away)',
-  in:'in', inkipe:'begin; start', ita:'yes', jam:'already', jar:'year', juve:'help',
-  kalkule:'calculate', kalkulo:'calculation', kando:'when?', kapsa:'box', karcero:'prison',
-  karto:'map; spatial representation', kattuor:'four', kaus:'because', kaussa:'matter; case; cause',
-  ke:'to', ken:'with', kentum:'one hundred', ki:'which; relative-clause marker', kid:'what?',
-  kinke:'five', kirklo:'circle', kis:'who?', klaude:'close; shut', klav:'key',
-  klerel:'clear; distinct', kom:'from', kon:'with', kra:'tomorrow', kras:'tomorrow',
-  leje:'read', lent:'slowly', mi:'I; me', nan:'not', nokta:'night', pano:'bread',
-  precce:'please', redicce:'repeat; say again', sape:'know', skrivte:'wrote', skrive:'write',
-  waer:'future-tense operator (will)', vene:'come', vide:'see', vie:'want', volumo:'volume',
-  vulto:'face', wuld:'would (hypothetical)', ziper:'zipper',
-  adde:'add (mathematics)', adres:'address', airo:'air', akidel:'sour (taste)',
-  aksepte:'accept an offer, request, or decision', altito:'height', amarel:'bitter (taste)',
-  ame:'love; feel affection for', angulo:'angle', apotek:'pharmacy', arbro:'tree',
-  arealo:'area (geometry)', arive:'arrive; reach', armaro:'wardrobe', auro:'ear',
-  auto:'car', balanco:'weighing scale', banka:'bank (institution)', benko:'bench',
-  biciklo:'bicycle', bileto:'ticket', brako:'arm', buko:'mouth', buso:'bus',
-  butiko:'shop', centimetro:'centimeter', cinglo:'belt', civar:'citizen',
-  decimalel:'decimal', degre:'degree (unit)', dekstel:'right-hand side', dento:'tooth',
-  desembarke:'get out of a vehicle', desklave:'unlock with a key', desordene:'disorder; disrupt an existing order',
-  desveste:'take off clothing', diametro:'diameter', didaktar:'teacher; instructor',
-  didakte:'teach; impart a skill', diferenco:'difference (subtraction result)', difine:'define',
-  dimensio:'size; clothing size', direkcion:'direction', diskar:'learner; student',
-  diskiplino:'academic subject; discipline', distanco:'distance', div:'divided by (operator)',
-  divide:'divide (mathematics)', dole:'hurt; ache', doloro:'pain', dormon:'bedroom',
-  dorso:'back', dulkel:'sweet (taste)', edifiko:'building', eduke:'educate; develop knowledge and skills',
-  egalel:'equal (in value)', eksamen:'exam', eksamine:'examine; assess (including medically)',
-  eksemplo:'example', eksercite:'practice a skill', ekvacion:'equation', embarke:'board a vehicle',
-  energio:'energy', eroro:'error', evapore:'evaporate', fatigel:'tired', faze:'do; perform; make',
-  febro:'fever', fide:'trust a person', fido:'trust', figura:'geometric figure', fingro:'finger',
-  flanko:'side; flank', floro:'flower', flue:'flow (liquid or gas)', fluvo:'river',
-  foi:'times (multiplication operator)', folde:'fold fabric or paper', formula:'mathematical formula',
-  frakcion:'fraction', frukto:'fruit', funde:'melt', ganto:'glove', gaso:'gas (state of matter)',
-  gaude:'feel joy', gaudo:'joy', gel:'frost; below-freezing temperature', gele:'freeze',
-  geno:'knee', geometrio:'geometry', glacio:'ice',
-  governal:'governmental',
-  grado:'school grade', gramo:'gram', gratel:'grateful', habite:'live; reside',
-  halte:'stop while moving', halton:'designated stop', herbo:'grass; vegetation',
-  hinntate:'verb; probably accuse', hinntatel:'accused', idiomo:'language (communication system)',
-  integro:'integer', ira:'anger', irel:'angry; upset with someone', jentaklo:'breakfast',
-  kade:'fall', kalkulabel:'calculable', kalmel:'calm; composed', kalmo:'emotional calm',
-  kalo:'heat (transferred energy)', kamisa:'shirt', kapelo:'hat', kapto:'head',
-  karno:'meat', kaseo:'cheese', kena:'dinner', kesto:'storage chest',
-  kibo:'food (category)', kilogramo:'kilogram', kilometro:'kilometer',
-  klasa:'class (group of students)', klave:'lock with a key', klima:'climate',
-  klinika:'clinic', klinikal:'clinical; related to a clinic', knopo:'button',
-  koc:'blanket', kogne:'know; be acquainted with (not know a fact)',
-  kokar:'cook (person)', koke:'cook; prepare food with heat', kokon:'kitchen; designated cooking area',
-  koloral:'color-related', kolorel:'colorful', koloro:'color', komo:'how; in what way',
-  komposa:'composition; arrangement', kompre:'buy', komunikacion:'communication; transmission of information',
-  koncepto:'concept', kondense:'condense', konduktar:'driver; vehicle operator',
-  kondukte:'drive a vehicle', konfidential:'confidential', konsente:'agree with a statement (not permit)',
-  konsole:'comfort; provide emotional support', konstanta:'mathematical constant',
-  konsulte:'consult someone for advice', konsulto:'consultation', konviccte:'sentence; convict',
-  kordo:'heart (organ)', korpo:'body', korre:'run', korrekte:'correct an error',
-  koste:'cost; have a price', koton:'cotton', koup:'coup d’état only',
-  krede:'believe; think that', kristalo:'crystal', krucio:'road intersection',
-  kure:'care for a sick person', kurtina:'window curtain', kurva:'curve',
-  kusino:'pillow', kuto:'skin (body surface)', kvadratel:'square (geometric)',
-  kvadrato:'square (geometric shape)', kwal:'which; what (from a set of options)',
-  kwam:'than; as (second part of a comparison)', kwant:'how much; what quantity',
-  kware:'why?', kwere:'ask; request information', kwociento:'quotient',
-  laborar:'worker', labore:'work', laboron:'workplace', lago:'lake',
-  lakto:'milk', lampa:'lamp', lana:'wool', lase:'let; let us',
-  latito:'width', lavabel:'washable', lave:'wash a person or thing',
-  lejabel:'readable', lejar:'reader', lejo:'reading', lekcion:'lesson',
-  lekto:'bed', lentel:'slow', libro:'book', lice:'be allowed; may',
-  lifto:'elevator', likvido:'liquid', lingva:'tongue (organ)', linia:'line',
-  linkel:'left-hand side', litro:'liter', logio:'apartment; dwelling unit',
-  loke:'speak; talk', longito:'length', lube:'like', luksal:'related to lighting',
-  luksel:'bright; well-lit', lukso:'light', luna:'moon', maladel:'ill; sick',
-  malado:'illness', malel:'bad', manke:'lack; be without something needed',
-  mano:'hand', mantlo:'coat', masa:'mass (physics)', matino:'morning',
-  matra:'mother', matraco:'mattress', matur:'early', maugre:'although; despite',
-  medikamento:'medicine; medicinal preparation', mediko:'doctor', membro:'member; part',
-  memore:'remember', mer:'more (comparative)', merkato:'market', mest:'most; -est',
-  mete:'put; place something', metro:'meter', mezure:'measure', mikse:'mix ingredients',
-  milimetro:'millimeter', mille:'one thousand', min:'less (comparative)', minst:'least',
-  minto:'minute', minus:'minus (subtraction or negative sign)', mire:'be surprised; feel astonishment',
-  miro:'astonishment', mist:'fog', mod:'-ly (adverb marker)', moks:'soon',
-  moni:'money', monstre:'show; point something out', monta:'mountain', moren:'death',
-  moto:'motion (physical phenomenon)', move:'move something', mult:'much; many',
-  multiplike:'multiply', nama:'name', narre:'tell; narrate', naso:'nose',
-  nauseo:'nausea', negativel:'negative (less than zero)', netel:'physically clean',
-  nevo:'snow', notise:'note information', notlibro:'notebook', novel:'new',
-  novem:'nine', nubla:'cloud', nul:'zero', numero:'number', nunk:'now',
-  nurso:'nurse', ob:'if', ofico:'office; workplace; by extension, an agency or its staff member', oklo:'eye', okto:'eight',
-  oleo:'cooking oil', om:'about; concerning (topic of speech or text)', onda:'wave',
-  ordene:'put things in order', over:'above; over (not necessarily touching)', ovo:'egg',
-  paciento:'patient', page:'pay (for something)', pajino:'page (of a text or book)',
-  pakto:'peace', panon:'bakery', pantalon:'trousers', papir:'paper; sheet',
-  pardone:'forgive someone', parko:'public park', parte:'depart; set off',
-  parvel:'small (physical size)', pasajar:'passenger', patra:'father',
-  patrio:'country; state', pause:'take a break', peco:'piece; distinct portion',
-  pedar:'pedestrian', pedo:'foot', pektine:'comb', penitaro:'punishment',
-  penna:'writing pen', pensilo:'pencil', per:'through; by means of',
-  perde:'lose something', perimetro:'perimeter', perono:'railway platform',
-  persono:'person', pese:'weigh (measure mass)', peso:'weight (gravitational force, not mass)',
-  petro:'stone; rock fragment', pilo:'hair (single strand)', pinjar:'painter',
-  pinje:'paint with a brush', pisko:'fish (animal or food)', piso:'floor; story of a building',
-  placo:'town square', plane:'plan', plato:'plate', plenel:'full (container or space)',
-  plore:'cry', plus:'plus (addition operator)', pluve:'rain', pluvo:'rainfall',
-  pok:'little; few', poklo:'cup', pole:'polish a surface', pomo:'apple',
-  ponto:'bridge', popularel:'popular; of the people', porta:'gate; door (in later drafts)',
-  porte:'carry; transport something; wear clothing', positivel:'positive (greater than zero)', posto:'post office',
-  pote:'be able to; can', prando:'lunch; midday meal', precco:'request; plea',
-  prekoke:'cook in advance', prepare:'prepare; get ready', pro:'for; to',
-  probe:'test; try out', procento:'percent', produkto:'product (multiplication result)',
-  profundito:'depth', projekto:'project; planned work', promite:'promise',
-  proporcio:'proportion; numerical ratio', pulse:'push something', punkto:'geometric point',
-  rajo:'radius', rapidel:'fast; quick', rar:'rarely', rationelion:'justification',
-  refuse:'refuse to accept or do something', regla:'rule; general principle',
-  regrete:'regret', reisspublika:'republic', rektangulo:'rectangle',
-  rektel:'straight (not curved)', rekupere:'recover; regain health', releje:'read again',
-  relo:'rail; railway track', reparabel:'repairable', reparar:'repairer',
-  repare:'repair', repere:'find', reskrive:'rewrite; redraft', respekte:'respect',
-  respekto:'respect', respire:'breathe', respiro:'breathing', responde:'answer a question',
-  reste:'stay; remain in place', retorne:'return', retro:'behind; at the back',
-  revolutio:'revolution', ride:'laugh', rund:'around', ruto:'route; journey path',
-  saep:'often', sako:'bag; sack', sal:'table salt', sala:'hall; large usable room',
-  salel:'salty', salte:'jump', salute:'greet; say hello', sanel:'healthy (person)',
-  sanito:'health', sapono:'soap', sat:'enough; sufficient amount', secco:'after',
-  seccokras:'the day after tomorrow', sede:'sit', segmento:'line segment',
-  sei:'be', seke:'dry; wipe dry', seks:'six', sekundo:'second', sela:'chair',
-  selije:'choose; select', selv:'oneself; self', sempre:'always',
-  sen:'without (lacking a companion, tool, or element)', sente:'feel (physical or emotional sensation)',
-  septem:'seven', serke:'search; look for', servico:'service', set:'but',
-  sholte:'abandoned; deprecated', shuo:'shoe', signature:'sign',
-  signaturo:'signature', silva:'forest', simptomo:'symptom',
-  skala:'stairs; staircase', skola:'school (institution)', skolal:'school-related',
-  skrivar:'writer', skrivo:'writing', soko:'sock', solido:'solid (state of matter)',
-  solit:'usually', sono:'sound', sora:'sister', sordel:'physically dirty',
-  soride:'smile', sot:'under; below', speglo:'mirror', spekte:'look; watch',
-  spere:'hope', spitalo:'hospital', sta:'stand', stacion:'transport station',
-  stela:'star', sternute:'sneeze', strato:'street', studiar:'university student',
-  studie:'study a subject in depth', su:'on; on the surface (in contact)',
-  subtrakte:'subtract', sukro:'sugar', suma:'sum (addition result)', sume:'take',
-  supa:'soup', suprimel:'highest; topmost', surje:'get up; rise', tabla:'table',
-  tan:'equally; as much (comparison of equality)', tande:'finally; at last',
-  tard:'late', targo:'political treason', tasko:'task', teatral:'theatrical; theater-related',
-  teatro:'theater (place or institution)', teksto:'text', tela:'fabric; cloth',
-  teme:'fear; be afraid', temo:'fear', temperaturo:'temperature',
-  tempesto:'weather storm', tene:'hold; keep hold of something',
-  tente:'try to do something', terapio:'therapy; treatment', termino:'technical term',
-  termometro:'thermometer', terro:'earth; soil', tire:'pull something',
-  tovelo:'towel', transbarke:'transfer to another vehicle', treno:'train',
-  tres:'three', triangulo:'triangle', tristel:'sad', tristo:'sadness',
-  trotto:'sidewalk', tus:'therefore; so (result)', tusse:'cough', umbro:'shadow',
-  un:'one; hypothetical function', unificcacion:'unification', urbial:'urban; city-related',
-  urbio:'city', uvi:'where?', uze:'use a thing', valle:'valley',
-  variabla:'mathematical variable', varmel:'warm', vejeta:'vegetable',
-  velocito:'speed', vende:'sell', vento:'wind', vergon:'shame',
-  vergonel:'ashamed', verifike:'verify; check correctness',
-  vers:'toward; in the direction of (does not imply arrival)', vertigel:'dizzy',
-  vespro:'evening', veste:'put on clothing', vesto:'garment; item of clothing',
-  vetrel:'old; long-standing (e.g. a building)', via:'road; way', vibre:'vibrate',
-  viko:'neighborhood; district (informal)', voje:'travel', werk:'workshop (craft workplace)'
+
+const sectionTranslations = {
+  'VIII §17–20, z korektą C08': 'VIII §17–20, as corrected by C08',
+  'skład sądu': 'Judicial panel',
+  'Oficjalna panorama': 'Official panorama',
+  'Dodatek archiwalny, §15': 'Archive appendix, §15',
+  'Rebelia FRN w 2041 r.': 'FRN rebellion of 2041',
+  'Projekt na koniec 2040 r.': 'Proposal as of late 2040',
+  'Arkusz świata i Europy': 'World and Europe map sheet',
+  'godło i pieczęć': 'Emblem and seal',
+  'Przykłady robocze': 'Draft examples',
+  'Przykłady użycia': 'Usage examples',
+  'Zapis historyczny': 'Historical record'
 };
+
+export function sourceSection(section) {
+  if(getLang() !== 'en') return section;
+  return sectionTranslations[section] ?? section.replace(/^s\.\s*/i,'p. ').replaceAll(' i ',' and ');
+}
 
 const exampleTranslations = [
   'Where is the gate?', 'Where will you go?', 'Where are you coming from?', 'Do you want bread or water?',
@@ -711,8 +564,8 @@ export function englishWordGloss(title) {
   return Object.hasOwn(wordGlosses, key) ? wordGlosses[key] : '';
 }
 
-export function entryText(r) {
-  if(getLang() !== 'en') return r;
+export function entryText(r, language = getLang()) {
+  if(language !== 'en') return r;
   if(r.type==='district') {
     const translated=districtTranslations[r.id];
     return translated?{
@@ -724,23 +577,23 @@ export function entryText(r) {
           : 'The number, population center, and territorial extent are proposed by the district-design project.']
     }:r;
   }
-  const tr = entryTranslations[r.id];
+  const details=entryDetailTranslations[r.id]||{};
   if(r.type==='word') {
     const gloss=englishWordGloss(r.title);
     return {
       ...r,
-      summary:gloss || `Polish: ${r.summary}`,
-      facts:[],
+      summary:gloss || 'English translation unavailable',
+      facts:details.facts||[],
       samples:(r.samples||[]).map(([nickonian,polish])=>[
         nickonian,
         translatedExamples.get(`${nickonian}\n${polish}`)
       ]),
-      open:null,
+      open:details.open||null,
       revision:null
     };
   }
+  const tr = entryTranslations[r.id];
   if(!tr) return {...r,title:'',summary:'',subtitle:'',role:'',facts:[],samples:[],open:null,revision:null};
-  const details=entryDetailTranslations[r.id]||{};
   return {
     ...r,...tr,
     facts:details.facts||[],
@@ -748,16 +601,6 @@ export function entryText(r) {
     open:details.open||null,
     revision:details.revision||null
   };
-}
-
-export function viewName(key) {
-  const names = {
-    timeline:['Timeline','Calendar'], people:['K5 Council','Council of Five'], places:['Places','Places'],
-    technology:['Technology','Technology'], state:['State','State and society'], districts:['Districts','District atlas'],
-    language:['Nickonian','Nickonian dictionary'], all:['Index','Entry index'], archive:['Archive','Version 1.0 archive']
-  };
-  if(getLang() === 'pl') return null;
-  return names[key];
 }
 
 export function viewData(key) {
@@ -779,6 +622,10 @@ export function viewData(key) {
 export function typeName(key) {
   if(getLang() === 'pl') return null;
   return {event:'Event',person:'Person',place:'Place',technology:'Technology',state:'State',district:'District',word:'Word'}[key];
+}
+
+export function statusLabel(key) {
+  return key==='KORPUS' && getLang()==='en' ? 'CORPUS' : key;
 }
 
 export function statusName(key) {

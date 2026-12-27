@@ -1,7 +1,7 @@
 import { eras } from './canon.js';
 import { views, byId, viewOf, filterOptions, fresh, visible, route, readRoute, hrefFor } from './model.js';
 import { $, escape, initUI, icon, rowHTML, detailHTML, showMedia } from './ui.js';
-import { applyStaticTranslations, getLang, setLang, t, typeName, viewData, entryText } from './i18n.js';
+import { applyStaticTranslations, getLang, setLang, statusLabel, t, viewData, entryText } from './i18n.js';
 
 initUI();
 applyStaticTranslations();
@@ -51,7 +51,7 @@ function buildControls(){
     fields=[];
   } else if(view==='language'){
     quick='<div class="inline-search">'+localSearch(t('wordSearch'))+'<a class="button" data-open="nickonian" href="#state/nickonian">'+icon('language')+t('languageRules')+'</a></div>'+
-      quickButtons('status',[['',t('allWords')],['LOCKED','LOCKED'],['KORPUS','KORPUS'],['DRAFT','DRAFT']]);
+      quickButtons('status',[['',t('allWords')],['LOCKED','LOCKED'],['KORPUS',statusLabel('KORPUS')],['DRAFT','DRAFT']]);
     fields=['letter','source'];
   } else if(view==='all')fields=['type','status','source','branch'];
   else if(view==='archive')quick='<a data-view="timeline" class="text-link" href="#timeline">'+t('viewAll')+'</a>';
@@ -124,9 +124,9 @@ function display(focus=false){
 }
 function render({focus=false,locate=false}={}){
   const view=state.view;
-  const original=views[view];
-  const viewDataForView=viewData(view);
-  const [label,title,,caption]=(viewDataForView||original);
+  const translated=viewData(view);
+  const [label,title]=translated||views[view];
+  const caption=translated?.[2]??views[view][3];
   const changed=lastView!==view;
   if(changed){
     for(const a of $('views').querySelectorAll('a')){
@@ -145,7 +145,7 @@ function render({focus=false,locate=false}={}){
   limit=Math.max(limit,position+1);
   document.title=(state.selected?entryText(active).title+' · ':view!=='timeline'?label+' · ':'')+'DPRN Canon Explorer';
   $('view-title').textContent=view==='all'&&state.q?t('searchResults'):title;
-  $('view-caption').textContent=view==='all'&&state.q?'„'+state.q+'”':caption;
+  $('view-caption').textContent=view==='all'&&state.q?(getLang()==='en'?'“':'„')+state.q+'”':caption;
   $('view-caption').classList.toggle('years-caption',view==='timeline');
   syncControls();
   const word=t(view==='language'?'wordsWord':view==='people'?'peopleWord':'entriesWord');
