@@ -706,6 +706,11 @@ export function t(key) {
   return translations[getLang()][key] ?? translations.pl[key] ?? key;
 }
 
+export function englishWordGloss(title) {
+  const key = title.toLowerCase();
+  return Object.hasOwn(wordGlosses, key) ? wordGlosses[key] : '';
+}
+
 export function entryText(r) {
   if(getLang() !== 'en') return r;
   if(r.type==='district') {
@@ -721,7 +726,7 @@ export function entryText(r) {
   }
   const tr = entryTranslations[r.id];
   if(r.type==='word') {
-    const gloss=wordGlosses[r.title.toLowerCase()];
+    const gloss=englishWordGloss(r.title);
     return {
       ...r,
       summary:gloss || `Polish: ${r.summary}`,
