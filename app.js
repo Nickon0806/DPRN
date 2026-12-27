@@ -143,8 +143,7 @@ function render({focus=false,locate=false}={}){
   const favourite=view==='timeline'&&!state.q&&!state.group&&!state.status&&!state.source&&!state.from&&!state.to?'godzina-n':'';
   active=position!==-1?rows[position]:rows.find(r=>r.id===favourite)||rows[0];
   limit=Math.max(limit,position+1);
-  const activeText=entryText(active);
-  document.title=(state.selected?activeText.title+' · ':view!=='timeline'?label+' · ':'')+'DPRN Canon Explorer';
+  document.title=(state.selected?entryText(active).title+' · ':view!=='timeline'?label+' · ':'')+'DPRN Canon Explorer';
   $('view-title').textContent=view==='all'&&state.q?t('searchResults'):title;
   $('view-caption').textContent=view==='all'&&state.q?'„'+state.q+'”':caption;
   $('view-caption').classList.toggle('years-caption',view==='timeline');

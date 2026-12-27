@@ -1,6 +1,6 @@
 import { entries, relations, sources, redirects, groups } from './canon.js';
 import { regions } from './atlas.js';
-import { getLang, groupLabel, regionLabel, sourceData, statusName, typeName } from './i18n.js';
+import { englishWordGloss, getLang, groupLabel, regionLabel, sourceData, statusName, typeName } from './i18n.js';
 
 export const views = {
   timeline: ['Oś czasu','Kalendarium', 'event', '2020–2110'],
@@ -39,14 +39,19 @@ const index = new Map(entries.map(r=>{
   const plain = [r.title,r.code,r.type==='word'?'':r.id,...(r.aliases||[])].filter(Boolean).map(clean);
   if(r.date) plain.push(clean(dateText(r)),clean(r.date),clean(dateText(r,true)));
   const head = clean([r.subtitle,...plain,r.type==='district' ? r.code+' '+r.title:'',r.type==='person'? r.before&&'k5-'+r.before:'',r.type==='person'? r.after&&'k5-'+r.after:''].filter(Boolean).join(' '));
-  const text = clean([r.summary,...(r.facts||[]),r.open,r.revision,r.birth,r.death,r.epitaph,groups[r.group],r.status,...Object.values(r.references)].filter(Boolean).join(' '));
-  return [r.id,{plain,head,text}];
+  // Index both languages once, independent of the selected display language.
+  const gloss = r.type==='word' ? englishWordGloss(r.title) : '';
+  const meanings = r.type==='word' ? [clean(r.summary)] : [];
+  if(gloss) meanings.push(clean(gloss));
+  if(gloss.includes(';')) meanings.push(...gloss.split(';').map(clean));
+  const text = clean([r.summary,gloss,...(r.facts||[]),r.open,r.revision,r.birth,r.death,r.epitaph,groups[r.group],r.status,...Object.values(r.references)].filter(Boolean).join(' '));
+  return [r.id,{plain,head,text,meanings}];
 }));
 function score(r,q,terms) {
-  const {plain,head,text}=index.get(r.id);
+  const {plain,head,text,meanings}=index.get(r.id);
   if(plain[0]===q) return 300;
   if(plain.includes(q)) return 235;
-  if(r.type==='word'&&clean(r.summary)===q) return 220;
+  if(meanings.includes(q)) return 220;
   if (/^[0-4] [0-9]{1,2}$/.test(q))return 0;
   if (/^k5 [1-5]$/.test(q) && !head.includes(q) && !text.includes(q)) return 0;
   const compact = q.replaceAll(' ','');
