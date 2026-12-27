@@ -1,6 +1,6 @@
 import { entries, relations, sources, redirects, groups } from './canon.js';
 import { regions } from './atlas.js';
-import { englishWordGloss, getLang, groupLabel, regionLabel, sourceData, statusName, typeName } from './i18n.js';
+import { englishWordGloss, entryText, getLang, groupLabel, regionLabel, sourceData, statusLabel, typeName } from './i18n.js';
 
 export const views = {
   timeline: ['Oś czasu','Kalendarium', 'event', '2020–2110'],
@@ -36,15 +36,19 @@ export function dateText(r,full=false) {
 }
 export const clean = s => String(s).toLowerCase().normalize('NFD').replace(/\p{Mark}/gu,'').replace(/ł/g,'l').replace(/ν/g,'nu').replace(/₦/gi,' nir ').replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim();
 const index = new Map(entries.map(r=>{
+  // Keep both languages searchable without reindexing after a language switch.
+  const english = r.type==='word' ? null : entryText(r,'en');
   const plain = [r.title,r.code,r.type==='word'?'':r.id,...(r.aliases||[])].filter(Boolean).map(clean);
+  if(english?.title && english.title!==r.title) plain.push(clean(english.title));
   if(r.date) plain.push(clean(dateText(r)),clean(r.date),clean(dateText(r,true)));
-  const head = clean([r.subtitle,...plain,r.type==='district' ? r.code+' '+r.title:'',r.type==='person'? r.before&&'k5-'+r.before:'',r.type==='person'? r.after&&'k5-'+r.after:''].filter(Boolean).join(' '));
-  // Index both languages once, independent of the selected display language.
+  const head = clean([r.subtitle,english?.subtitle,...plain,r.type==='district' ? r.code+' '+r.title:'',r.type==='person'? r.before&&'k5-'+r.before:'',r.type==='person'? r.after&&'k5-'+r.after:''].filter(Boolean).join(' '));
   const gloss = r.type==='word' ? englishWordGloss(r.title) : '';
   const meanings = r.type==='word' ? [clean(r.summary)] : [];
   if(gloss) meanings.push(clean(gloss));
   if(gloss.includes(';')) meanings.push(...gloss.split(';').map(clean));
-  const text = clean([r.summary,gloss,...(r.facts||[]),r.open,r.revision,r.birth,r.death,r.epitaph,groups[r.group],r.status,...Object.values(r.references)].filter(Boolean).join(' '));
+  const text = clean([r.summary,gloss,...(r.facts||[]),r.open,r.revision,r.birth,r.death,r.epitaph,
+    english?.summary,...(english?.facts||[]),english?.open,english?.revision,
+    groups[r.group],r.status,...Object.values(r.references)].filter(Boolean).join(' '));
   return [r.id,{plain,head,text,meanings}];
 }));
 function score(r,q,terms) {
@@ -121,7 +125,7 @@ export function visible(s) {
 export function filterOptions(s) {
   const pool=entries.filter(r=>s.view==='archive'?r.branch==='archive':s.view==='all'||(r.type===views[s.view][2]&&r.branch!=='archive'));
   const keys=new Set(pool.flatMap(r=>Object.keys(r.references)));
-  const status=Object.fromEntries(Object.keys(statusNames).filter(k=>pool.some(r=>r.status===k||k==='OPEN'&&r.open)).map(k=>[k,k==='OPEN'?(getLang()==='en'?'OPEN · gaps':'OPEN · luki'):k]));
+  const status=Object.fromEntries(Object.keys(statusNames).filter(k=>pool.some(r=>r.status===k||k==='OPEN'&&r.open)).map(k=>[k,k==='OPEN'?(getLang()==='en'?'OPEN · gaps':'OPEN · luki'):statusLabel(k)]));
   if(pool.some(r=>r.revision)) status.revision=getLang()==='en'?'Source corrections':'Korekty źródeł';
   if(pool.some(r=>r.status==='CANON'))status.settled=getLang()==='en'?'Without gaps or corrections':'Bez luk i korekt';
   const typeLabels=Object.fromEntries(Object.entries(types).map(([k,v])=>[k,typeName(k)||v]));
